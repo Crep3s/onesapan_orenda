@@ -891,7 +891,38 @@
         }
         return '';
     }
+function extractProductsText() {
+        // 1. Шукаємо <table> блоку «Товары/Услуги» (шапка з Название/Назва + Цена/Ціна/К-во)
+        for (const tbl of document.querySelectorAll('table')) {
+            const head = (tbl.querySelector('thead')?.innerText || tbl.rows[0]?.innerText || '').toLowerCase();
+            if ((head.includes('название') || head.includes('назва')) &&
+                (head.includes('цена') || head.includes('ціна') || head.includes('к-во') || head.includes('кіл'))) {
+                const inputs = Array.from(tbl.querySelectorAll('input, textarea')).map(el => el.value || '').join(' ');
+                const combined = (tbl.innerText || '') + ' ' + inputs;
+                if (combined.trim()) return combined;
+            }
+        }
 
+        // 2. Якщо таблиця в SalesDrive зверстана на <div>, шукаємо заголовок «Товары/Услуги»
+        for (const el of document.querySelectorAll('h1, h2, h3, h4, h5, div, span, label')) {
+            if (el.children.length === 0 && /^(товары\/услуги|товари\/послуги)$/i.test(el.textContent.trim())) {
+                let box = el.parentElement;
+                for (let step = 0; step < 5 && box && box !== document.body; step++) {
+                    const txt = box.innerText || '';
+                    if (/коммуникации с клиентом|комунікації з клієнтом|данные заявки|дані заявки/i.test(txt)) break;
+                    if (/(название|назва)/i.test(txt) && /(цена|ціна|к-во|кіл)/i.test(txt)) {
+                        const inputs = Array.from(box.querySelectorAll('input, textarea')).map(i => i.value || '').join(' ');
+                        return txt + ' ' + inputs;
+                    }
+                    box = box.parentElement;
+                }
+            }
+        }
+
+        // 3. Запасний варіант: сторінка БЕЗ блоку «Коммуникации с клиентом»
+        const bodyText = document.body.innerText || '';
+        return bodyText.split(/Коммуникации с клиентом|Комунікації з клієнтом/i)[0] || bodyText;
+    }
     function extractOrderData(items) {
         let docNum = '';
         const hashMatch = window.location.hash.match(/\/order\/(?:update|show|edit)\/(\d+)/i);
@@ -920,7 +951,7 @@
         const branchMatch = npBranch.match(/(Відділення\s*№?\s*\d+|Поштомат\s*№?\s*\d+)/i);
         if (branchMatch) npBranch = branchMatch[0];
 
-        const pageText = document.body.innerText || '';
+        const pageText = extractProductsText();
         return { docNum, clientName, phone: formatUAPhone(rawPhone), orderType: isPost ? 'post' : 'office', npCity, npBranch, pageText, itemKey: matchItem(items, pageText) };
     }
 
