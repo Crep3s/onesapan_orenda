@@ -1,0 +1,70 @@
+{
+  "itemsSheet": {
+    "csvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF7FZUe0CAOW5RVmgFLDc-GDGUeBOfviqvPUQQHI9dqkRi6PyB1BRUVi5jY9fjDgDeKLcdpzD794aT/pub?gid=1585301368&single=true&output=csv"
+  },
+
+  "templates": {
+    "thermal": {
+      "title": "Тепловізори",
+      "file": "template_thermal.html",
+      "fields": [
+        { "key": "sn", "label": "Серійний номер (S/N)" },
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "paint_sprayer": {
+      "title": "Фарбопульти",
+      "file": "template_paint_sprayer.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" },
+        { "key": "nozzles", "label": "Список сопел у комплекті" }
+      ]
+    },
+    "perforator_zenit": {
+      "title": "Перфоратори",
+      "file": "template_perforator_zenit.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ],
+      "extras": {
+        "title": "🔩 Позначити бури/зубила для PDF (необов'язково)",
+        "hint": "Залиште порожнім, щоб ставити галочки ручкою на місці. Обрані тут позиції НЕ входять у базову суму договору — лише відмічаються в Акті.",
+        "groups": [
+          {
+            "title": "А. Стандартні бури та зубила SDS-Plus (доплата +20 грн за 1 шт. разово на весь строк оренди):",
+            "sidebarTitle": "Стандартні (+20 грн на всю оренду)",
+            "columns": 2,
+            "perDay": false,
+            "items": [
+              { "id": "b1",  "name": "Бур Haisser 4×50×110 мм",           "rent": 20, "replace": 110 },
+              { "id": "b2",  "name": "Бур Expert 5×50×110 мм",            "rent": 20, "replace": 70 },
+              { "id": "b3",  "name": "Бур Irwin Speedhammer 6×50×110 мм", "rent": 20, "replace": 100 },
+              { "id": "b4",  "name": "Бур Compass 6×100×160 мм",          "rent": 20, "replace": 70 },
+              { "id": "b5",  "name": "Бур SDS-Plus 8×100×160 мм",         "rent": 20, "replace": 70 },
+              { "id": "b6",  "name": "Бур A.T.T. 8×250×310 мм",           "rent": 20, "replace": 100 },
+              { "id": "b7",  "name": "Бур SDS-Plus 10×50×110 мм",         "rent": 20, "replace": 70 },
+              { "id": "b8",  "name": "Бур SDS-Plus 10×100×160 мм",        "rent": 20, "replace": 80 },
+              { "id": "b9",  "name": "Бур Bosch S4L 10×100×160 мм",       "rent": 20, "replace": 200 },
+              { "id": "b10", "name": "Бур Bosch S4L 10×150×210 мм",       "rent": 20, "replace": 200 },
+              { "id": "b11", "name": "Бур X-Treme 10×250×310 мм",         "rent": 20, "replace": 100 },
+              { "id": "b12", "name": "Бур Haisser S4 12×250×310 мм",      "rent": 20, "replace": 250 },
+              { "id": "b13", "name": "Зубило-піка SDS-Plus 14×250 мм",    "rent": 20, "replace": 120 },
+              { "id": "b14", "name": "Зубило плоске SDS-Plus 20×250 мм",  "rent": 20, "replace": 120 }
+            ]
+          },
+          {
+            "title": "Б. Великогабаритні та професійні бури SDS-Plus (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Великі / Профі (оплата за добу)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "p1", "name": "Бур SDS-Plus 10×540×600 мм",                 "rent": 50,  "replace": 200 },
+              { "id": "p2", "name": "Бур APRO S4 SDS-Plus 25×400×460 мм",         "rent": 100, "replace": 550 },
+              { "id": "p3", "name": "Бур Bosch EXPERT SDS-Plus-7X 14×300×365 мм", "rent": 100, "replace": 850 }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
