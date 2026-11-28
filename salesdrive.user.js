@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SalesDrive (biks) Suite: Договір Оренди + Штрихкоди
 // @namespace    https://biks.salesdrive.me/
-// @version      6.5.0
+// @version      6.6.0
 // @description  Помічник для SalesDrive: договори оренди (товари й тарифи — з Google-таблиці, шаблони — з GitHub-репозиторію) та штрихкоди на чеках PDF.
 // @author       You & Sapan
 // @match        https://*.salesdrive.me/*
@@ -480,8 +480,6 @@
         return joinUA(parts);
     }
 
-    // Компактний HTML-варіант для {{tariffHtml}}:
-    // «<b>200,00 грн/доба</b> (при оренді 1–2 доби), <b>170,00 грн/доба</b> (3–6 діб) та <b>140,00 грн/доба</b> (від 7 діб і більше)»
     function tariffHtml(tariff) {
         if (tariff.text || tariff.mode !== 'byTotalLength') return '<strong>' + escapeHtml(tariffText(tariff)) + '</strong>';
         const tiers = sortedTiers(tariff);
@@ -498,9 +496,6 @@
     }
 
     // ---------------------------------------------------------------- оснастка (галочки в акті)
-    // У rental_config.json → templates.<id>.extras:
-    //   { "title": "...", "hint": "...", "groups": [ { "title", "sidebarTitle", "columns": 2, "perDay": false,
-    //       "items": [ { "id", "name", "rent", "replace" } ] } ] }
 
     function extrasOf(tpl) {
         const ex = tpl && tpl.extras;
@@ -554,7 +549,6 @@
 
     // ---------------------------------------------------------------- шаблонізатор
 
-    // Готовий HTML, який шаблонізатор вставляє без екранування (лише те, що формує сам скрипт)
     class SafeHtml {
         constructor(html) { this.html = html; }
     }
@@ -563,8 +557,6 @@
         money: v => formatMoney(v),
         words: v => formatMoneyWords(v),
         num: v => groupThousands(Math.round(toNumber(v))),
-        // Текст із таблиці з простою розміткою: **жирний**, перенос рядка → <br>.
-        // Крапку в кінці прибирає — розділовий знак ставить сам шаблон.
         md: v => new SafeHtml(escapeHtml(String(v).replace(/[\s.]+$/, ''))
             .replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>')
             .replace(/\r?\n/g, '<br>'))
@@ -891,9 +883,11 @@
         }
         return '';
     }
-function extractProductsText() {
-        // 1. Шукаємо <table> блоку «Товары/Услуги» (шапка з Название/Назва + Цена/Ціна/К-во)
+
+    function extractProductsText() {
+        // 1. Шукаємо видиму <table> блоку «Товары/Услуги» (шапка з Название/Назва + Цена/Ціна/К-во)
         for (const tbl of document.querySelectorAll('table')) {
+            if (tbl.offsetParent === null) continue;
             const head = (tbl.querySelector('thead')?.innerText || tbl.rows[0]?.innerText || '').toLowerCase();
             if ((head.includes('название') || head.includes('назва')) &&
                 (head.includes('цена') || head.includes('ціна') || head.includes('к-во') || head.includes('кіл'))) {
@@ -903,8 +897,9 @@ function extractProductsText() {
             }
         }
 
-        // 2. Якщо таблиця в SalesDrive зверстана на <div>, шукаємо заголовок «Товары/Услуги»
+        // 2. Якщо таблиця в SalesDrive зверстана на <div>, шукаємо видимий заголовок «Товары/Услуги»
         for (const el of document.querySelectorAll('h1, h2, h3, h4, h5, div, span, label')) {
+            if (el.offsetParent === null) continue;
             if (el.children.length === 0 && /^(товары\/услуги|товари\/послуги)$/i.test(el.textContent.trim())) {
                 let box = el.parentElement;
                 for (let step = 0; step < 5 && box && box !== document.body; step++) {
@@ -923,6 +918,7 @@ function extractProductsText() {
         const bodyText = document.body.innerText || '';
         return bodyText.split(/Коммуникации с клиентом|Комунікації з клієнтом/i)[0] || bodyText;
     }
+
     function extractOrderData(items) {
         let docNum = '';
         const hashMatch = window.location.hash.match(/\/order\/(?:update|show|edit)\/(\d+)/i);
@@ -997,20 +993,23 @@ function extractProductsText() {
     .preview-area { flex-grow: 1; height: 100vh; overflow-y: auto; padding: 40px; display: flex; flex-direction: column; align-items: center; }
     .preview-msg { margin-top: 80px; color: #64748b; font-size: 16px; text-align: center; max-width: 480px; line-height: 1.5; }
     .preview-msg.err { color: #b91c1c; }
-    .sheet { background: white; width: 210mm; min-height: 297mm; padding: 10mm 15mm; box-shadow: 0 4px 15px rgba(0,0,0,0.15); font-family: "Times New Roman", Times, serif; font-size: 9.8pt; line-height: 1.15; color: #000; margin-bottom: 30px; }
+
+    /* Аркуш A4 — поля, інтервали та відступи керуються змінними для розумної автокомпоновки */
+    .sheet { background: white; width: 210mm; min-height: 297mm; padding: var(--pad-y, 10mm) var(--pad-x, 15mm); box-shadow: 0 4px 15px rgba(0,0,0,0.15); font-family: "Times New Roman", Times, serif; font-size: 9.8pt; line-height: var(--lh, 1.15); color: #000; margin-bottom: 30px; }
     .sheet h1 { font-size: 11.5pt; text-align: center; text-transform: uppercase; margin: 0 0 5px 0; }
-    .sheet h2 { font-size: 9.8pt; text-transform: uppercase; margin-top: 6px; margin-bottom: 2px; border-bottom: 1px solid #000; padding-bottom: 1px; }
-    .sheet p { margin: 2.5px 0; text-align: justify; }
+    .sheet h2 { font-size: 9.8pt; text-transform: uppercase; margin-top: var(--h2-top, 6px); margin-bottom: 2px; border-bottom: 1px solid #000; padding-bottom: 1px; }
+    .sheet p { margin: var(--p-gap, 2.5px) 0; text-align: justify; }
     .header-table, .sign-table { width: 100%; border-collapse: collapse; margin: 3px 0; }
     .header-table td { vertical-align: top; font-size: 9.8pt; }
+    .sign-table { break-inside: avoid; page-break-inside: avoid; }
     .sign-table td { width: 50%; vertical-align: top; padding: 2px 6px; font-size: 8.5pt; line-height: 1.1; }
     .fill-text { font-weight: bold; text-decoration: underline; }
     .page-break { page-break-before: always; break-before: page; }
 
     /* Компактний аркуш та таблиці оснастки (бури, зубила тощо) */
-    .sheet.sheet-compact { padding: 9.5mm 14mm; font-size: 9.2pt; line-height: 1.13; }
+    .sheet.sheet-compact { padding: var(--pad-y, 9.5mm) var(--pad-x, 14mm); font-size: 9.2pt; line-height: var(--lh, 1.13); }
     .sheet.sheet-compact h1 { font-size: 11.2pt; margin: 0 0 4px 0; }
-    .sheet.sheet-compact h2 { font-size: 9.3pt; margin-top: 6px; margin-bottom: 2.5px; }
+    .sheet.sheet-compact h2 { font-size: 9.3pt; margin-top: var(--h2-top, 6px); margin-bottom: 2.5px; }
     .sheet.sheet-compact .header-table td { font-size: 9.2pt; }
     .sheet.sheet-compact .sign-table td { font-size: 8.4pt; line-height: 1.12; }
     .bits-section-title { font-size: 8.4pt; font-weight: bold; margin: 5px 0 2px 0; background: #f1f5f9; padding: 2px 5px; border: 1px solid #000; border-bottom: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1031,9 +1030,25 @@ function extractProductsText() {
         body { background: none; margin: 0; padding: 0; display: block; }
         .sidebar { display: none !important; }
         .preview-area { padding: 0; margin: 0; overflow: visible; height: auto; display: block; }
-        .sheet { box-shadow: none !important; margin: 0 !important; padding: 10mm 15mm !important; width: 100% !important; min-height: 297mm !important; height: auto !important; page-break-after: always; break-after: page; }
-        .sheet.sheet-compact { padding: 9.5mm 14mm !important; }
-        .sheet:last-child { page-break-after: avoid !important; break-after: avoid !important; }
+        .sheet {
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: var(--pad-y, 10mm) var(--pad-x, 15mm) !important;
+            width: 210mm !important;
+            min-height: 0 !important;
+            height: auto !important;
+            page-break-before: auto !important;
+            break-before: auto !important;
+            page-break-after: always !important;
+            break-after: page !important;
+        }
+        .sheet.sheet-compact {
+            padding: var(--pad-y, 9.5mm) var(--pad-x, 14mm) !important;
+        }
+        .sheet:last-child {
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+        }
     }
 </style>
 </head>
@@ -1106,41 +1121,68 @@ function extractProductsText() {
 </body>
 </html>`;
 
-    // Якщо аркуш не вміщується на A4 — пропорційно зменшує всі шрифти на ньому
-    // (не нижче minScale). Повертає масштаб для кожного аркуша (1 = без змін).
-    function fitSheetsToA4(doc, win, minScale = 0.8) {
+    // Розумна автокомпоновка під 1 аркуш A4:
+    //   1) спершу м'яко стискає поля, міжрядковий інтервал та відступи (шрифт лишається 100%);
+    //   2) якщо цього замало — бінарним пошуком підбирає мінімальне зменшення шрифту (до minScale).
+    function fitSheetsToA4(doc, win, minScale = 0.72) {
         const probe = doc.createElement('div');
-        probe.style.cssText = 'position:absolute;visibility:hidden;height:297mm;width:0;';
+        probe.style.cssText = 'position:absolute;visibility:hidden;height:297mm;width:0;top:0;left:0;pointer-events:none;';
         doc.body.appendChild(probe);
-        // При друці Chrome верстає текст трохи ширше, ніж на екрані (аркуш виходить ~4% довшим),
-        // тому на екрані вміщуємо в 95% висоти A4.
-        const limit = probe.getBoundingClientRect().height * 0.95;
+        // При друці Chrome верстає Times New Roman трохи ширше/вище, ніж на екрані,
+        // тому цілимось у 94% висоти A4 (~279 мм із 297 мм), щоб на друку точно не переліз жоден рядок.
+        const limit = probe.getBoundingClientRect().height * 0.94;
         probe.remove();
         if (!(limit > 0)) return [];
+
+        const spacingSteps = [
+            null,
+            { py: '8mm',   px: '12mm',  lh: '1.11', h2: '4px',   p: '1.8px' },
+            { py: '7mm',   px: '11mm',  lh: '1.08', h2: '3px',   p: '1.3px' },
+            { py: '6mm',   px: '10mm',  lh: '1.05', h2: '2.5px', p: '1px'   }
+        ];
 
         return [...doc.querySelectorAll('#preview .sheet')].map(sheet => {
             sheet.style.minHeight = '0';
             const fits = () => sheet.scrollHeight <= limit;
+
+            let compact = false;
             let scale = 1;
+
+            for (const step of spacingSteps) {
+                if (step) {
+                    compact = true;
+                    sheet.style.setProperty('--pad-y', step.py);
+                    sheet.style.setProperty('--pad-x', step.px);
+                    sheet.style.setProperty('--lh', step.lh);
+                    sheet.style.setProperty('--h2-top', step.h2);
+                    sheet.style.setProperty('--p-gap', step.p);
+                }
+                if (fits()) break;
+            }
+
             if (!fits()) {
                 const els = [sheet, ...sheet.querySelectorAll('*')];
                 const base = els.map(el => parseFloat(win.getComputedStyle(el).fontSize));
-                const apply = k => els.forEach((el, i) => { el.style.fontSize = (base[i] * k).toFixed(3) + 'px'; });
+                const apply = k => els.forEach((el, i) => {
+                    if (base[i] > 0) el.style.fontSize = (base[i] * k).toFixed(3) + 'px';
+                });
                 let lo = minScale, hi = 1;
                 apply(lo);
                 if (fits()) {
-                    for (let n = 0; n < 8; n++) {
+                    for (let n = 0; n < 9; n++) {
                         const mid = (lo + hi) / 2;
                         apply(mid);
                         if (fits()) lo = mid; else hi = mid;
                     }
+                    scale = lo;
+                    apply(scale);
+                } else {
+                    scale = -lo;
                 }
-                scale = lo;
-                apply(scale);
-                if (!fits()) scale = -scale; // не вмістився навіть на мінімумі
             }
+
             sheet.style.minHeight = '';
-            return scale;
+            return { scale, compact };
         });
     }
 
@@ -1421,9 +1463,10 @@ function extractProductsText() {
             try {
                 $('preview').innerHTML = renderTemplate(tpl.nodes, ctx);
                 const notes = [];
-                fitSheetsToA4(doc, win).forEach((k, i) => {
-                    if (k < 0) notes.push(`⚠️ Аркуш ${i + 1} не вміщується на одну сторінку навіть зі шрифтом ${Math.round(-k * 100)}%.`);
-                    else if (k < 1) notes.push(`Аркуш ${i + 1}: шрифт зменшено до ${Math.round(k * 100)}%, щоб умістився на одну сторінку.`);
+                fitSheetsToA4(doc, win).forEach(({ scale, compact }, i) => {
+                    if (scale < 0) notes.push(`⚠️ Аркуш ${i + 1} не вміщується на одну сторінку навіть при ущільненні та шрифті ${Math.round(-scale * 100)}%.`);
+                    else if (scale < 1) notes.push(`Аркуш ${i + 1}: ущільнено поля та шрифт до ${Math.round(scale * 100)}% під А4.`);
+                    else if (compact) notes.push(`Аркуш ${i + 1}: ущільнено поля/відступи під А4 (шрифт 100%).`);
                 });
                 $('out_fit').textContent = notes.join(' ');
                 $('out_fit').style.color = notes.some(n => n.startsWith('⚠️')) ? '#b91c1c' : '';
