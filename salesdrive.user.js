@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SalesDrive (biks) Suite: Договір Оренди + Штрихкоди
 // @namespace    https://biks.salesdrive.me/
-// @version      6.6.0
+// @version      6.6.1
 // @description  Помічник для SalesDrive: договори оренди (товари й тарифи — з Google-таблиці, шаблони — з GitHub-репозиторію) та штрихкоди на чеках PDF.
 // @author       You & Sapan
 // @match        https://*.salesdrive.me/*
@@ -357,12 +357,6 @@
 
     const dobaGen = n => (n % 10 === 1 && n % 100 !== 11) ? 'доби' : 'діб';
 
-    // Парсер тарифу прямо з комірки таблиці:
-    //   «250»                     → фікс 250 грн/доба
-    //   «1:200, 3:170, 7:140»     → byTotalLength (1-2 дні по 200, 3-6 по 170, 7+ по 140)
-    //   «1-2:200, 3-6:170, 7+:140»→ те саме (byTotalLength)
-    //   «500+200»                 → tiered (1-ша доба 500, кожна наступна 200)
-    //   «1:500 + 2:200 + 7:150»   → tiered (по днях накопичувально)
     function parseInlineTariff(raw) {
         if (raw == null) return null;
         const s = String(raw).trim();
@@ -885,7 +879,6 @@
     }
 
     function extractProductsText() {
-        // 1. Шукаємо видиму <table> блоку «Товары/Услуги» (шапка з Название/Назва + Цена/Ціна/К-во)
         for (const tbl of document.querySelectorAll('table')) {
             if (tbl.offsetParent === null) continue;
             const head = (tbl.querySelector('thead')?.innerText || tbl.rows[0]?.innerText || '').toLowerCase();
@@ -897,7 +890,6 @@
             }
         }
 
-        // 2. Якщо таблиця в SalesDrive зверстана на <div>, шукаємо видимий заголовок «Товары/Услуги»
         for (const el of document.querySelectorAll('h1, h2, h3, h4, h5, div, span, label')) {
             if (el.offsetParent === null) continue;
             if (el.children.length === 0 && /^(товары\/услуги|товари\/послуги)$/i.test(el.textContent.trim())) {
@@ -914,7 +906,6 @@
             }
         }
 
-        // 3. Запасний варіант: сторінка БЕЗ блоку «Коммуникации с клиентом»
         const bodyText = document.body.innerText || '';
         return bodyText.split(/Коммуникации с клиентом|Комунікації з клієнтом/i)[0] || bodyText;
     }
@@ -990,14 +981,16 @@
     .btn-print { width: 100%; background: #2563eb; color: white; padding: 14px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; margin-top: 10px; box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
     .btn-print:hover { background: #1d4ed8; }
     .print-tip { font-size: 11px; color: #64748b; text-align: center; margin-top: 6px; line-height: 1.3; }
-    .preview-area { flex-grow: 1; height: 100vh; overflow-y: auto; padding: 40px; display: flex; flex-direction: column; align-items: center; }
-    .preview-msg { margin-top: 80px; color: #64748b; font-size: 16px; text-align: center; max-width: 480px; line-height: 1.5; }
+
+    /* display: block замість column-flex — аркуші ніколи не зминаються й не наїжджають один на одного */
+    .preview-area { flex-grow: 1; height: 100vh; overflow-y: auto; padding: 40px; position: relative; display: block; }
+    .preview-msg { margin: 80px auto 0 auto; color: #64748b; font-size: 16px; text-align: center; max-width: 480px; line-height: 1.5; }
     .preview-msg.err { color: #b91c1c; }
 
     /* Аркуш A4 — поля, інтервали та відступи керуються змінними для розумної автокомпоновки */
-    .sheet { background: white; width: 210mm; min-height: 297mm; padding: var(--pad-y, 10mm) var(--pad-x, 15mm); box-shadow: 0 4px 15px rgba(0,0,0,0.15); font-family: "Times New Roman", Times, serif; font-size: 9.8pt; line-height: var(--lh, 1.15); color: #000; margin-bottom: 30px; }
+    .sheet { background: white; width: 210mm; min-height: 297mm; padding: var(--pad-y, 10mm) var(--pad-x, 15mm); box-shadow: 0 4px 15px rgba(0,0,0,0.15); font-family: "Times New Roman", Times, serif; font-size: 9.8pt; line-height: var(--lh, 1.15); color: #000; margin: 0 auto 30px auto; }
     .sheet h1 { font-size: 11.5pt; text-align: center; text-transform: uppercase; margin: 0 0 5px 0; }
-    .sheet h2 { font-size: 9.8pt; text-transform: uppercase; margin-top: var(--h2-top, 6px); margin-bottom: 2px; border-bottom: 1px solid #000; padding-bottom: 1px; }
+    .sheet h2 { font-size: 9.8pt; text-transform: uppercase; margin-top: var(--h2-top, 6px); margin-bottom: 2px; border-bottom: 1px solid #000; padding-bottom: 1px; break-after: avoid; page-break-after: avoid; }
     .sheet p { margin: var(--p-gap, 2.5px) 0; text-align: justify; }
     .header-table, .sign-table { width: 100%; border-collapse: collapse; margin: 3px 0; }
     .header-table td { vertical-align: top; font-size: 9.8pt; }
@@ -1125,13 +1118,15 @@
     //   1) спершу м'яко стискає поля, міжрядковий інтервал та відступи (шрифт лишається 100%);
     //   2) якщо цього замало — бінарним пошуком підбирає мінімальне зменшення шрифту (до minScale).
     function fitSheetsToA4(doc, win, minScale = 0.72) {
+        const preview = doc.getElementById('preview');
         const probe = doc.createElement('div');
-        probe.style.cssText = 'position:absolute;visibility:hidden;height:297mm;width:0;top:0;left:0;pointer-events:none;';
-        doc.body.appendChild(probe);
+        probe.style.cssText = 'position:absolute;visibility:hidden;height:297mm;width:1px;top:0;left:0;pointer-events:none;';
+        (preview || doc.body).appendChild(probe);
+        const a4Px = probe.getBoundingClientRect().height || (297 * 96 / 25.4);
+        probe.remove();
         // При друці Chrome верстає Times New Roman трохи ширше/вище, ніж на екрані,
         // тому цілимось у 94% висоти A4 (~279 мм із 297 мм), щоб на друку точно не переліз жоден рядок.
-        const limit = probe.getBoundingClientRect().height * 0.94;
-        probe.remove();
+        const limit = a4Px * 0.94;
         if (!(limit > 0)) return [];
 
         const spacingSteps = [
@@ -1143,7 +1138,7 @@
 
         return [...doc.querySelectorAll('#preview .sheet')].map(sheet => {
             sheet.style.minHeight = '0';
-            const fits = () => sheet.scrollHeight <= limit;
+            const fits = () => Math.max(sheet.scrollHeight, sheet.getBoundingClientRect().height) <= limit;
 
             let compact = false;
             let scale = 1;
