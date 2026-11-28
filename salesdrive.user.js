@@ -966,6 +966,7 @@ function extractProductsText() {
 <style>
     * { box-sizing: border-box; }
     body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f1f5f9; color: #1e293b; display: flex; }
+    body > :not(.sidebar):not(.preview-area) { display: none !important; }
     .sidebar { width: 450px; min-width: 450px; background: #ffffff; height: 100vh; overflow-y: auto; padding: 24px; box-shadow: 2px 0 12px rgba(0,0,0,0.08); }
     .sidebar h2 { margin-top: 0; font-size: 18px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
     .warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 6px; padding: 8px 10px; font-size: 12px; margin-bottom: 12px; }
