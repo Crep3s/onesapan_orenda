@@ -58,7 +58,7 @@
             "columns": 1,
             "perDay": true,
             "items": [
-              { "id": "p1", "name": "Бур SDS-Plus 10×540×600 мм",                 "rent": 50,  "replace": 200 },
+              { "id": "p1", "name": "Бур SDS-Plus 8×540×600 мм",                 "rent": 50,  "replace": 200 },
               { "id": "p2", "name": "Бур APRO S4 SDS-Plus 25×400×460 мм",         "rent": 100, "replace": 550 },
               { "id": "p3", "name": "Бур Bosch EXPERT SDS-Plus-7X 14×300×365 мм", "rent": 100, "replace": 850 }
             ]
