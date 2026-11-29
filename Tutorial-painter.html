@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пам’ятка — {{#if item.model}}{{item.model}}{{else}}Profinstrument Pro 280 E{{/if}}</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  :root {
+    --navy: #14367a;
+    --blue-bg: #eef4ff;
+    --blue-b: #b8ceff;
+    --yellow: #f7be16;
+    --red: #c62828;
+    --red-bg: #fff2f2;
+    --orange: #c25500;
+    --orange-bg: #fff5ea;
+    --orange-b: #f5c899;
+    --dark: #161a22;
+    --text: #181c24;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #d5dbe5;
+    color: var(--text);
+    font-size: 10.5pt;
+    line-height: 1.32;
+  }
+  body > :not(.no-print):not(.page) { display: none !important; }
+
+  .no-print {
+    max-width: 210mm;
+    margin: 12px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    font-size: 13px;
+  }
+  .no-print button {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .page {
+    width: 210mm;
+    height: 296mm;
+    margin: 0 auto 14px auto;
+    background: #fff;
+    padding: 9mm 10.5mm;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Шапка */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 3.8mm 5mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4mm;
+  }
+  .header .sub {
+    font-size: 9.2pt;
+    color: #bcd3ff;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 19.5pt;
+    font-weight: 900;
+    line-height: 1.08;
+    margin-top: 1px;
+  }
+  .header .phone-box {
+    text-align: right;
+    background: rgba(255,255,255,0.13);
+    padding: 2mm 3.8mm;
+    border-radius: 6px;
+  }
+  .header .phone {
+    font-size: 14.5pt;
+    font-weight: 900;
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+  .header .phone-sub {
+    font-size: 8.2pt;
+    color: #e4eeff;
+  }
+
+  .sec-h {
+    font-size: 11.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 2.2mm;
+  }
+
+  .red { color: var(--red); font-weight: 800; }
+
+  /* Заборонено */
+  .forbid {
+    background: var(--red-bg);
+    border: 2pt solid var(--red);
+    border-radius: 8px;
+    padding: 3.2mm 4.5mm;
+  }
+  .forbid .sec-h {
+    color: var(--red);
+    margin-bottom: 1.8mm;
+  }
+  .forbid ul {
+    list-style: none;
+    font-size: 10.4pt;
+    line-height: 1.38;
+  }
+  .forbid li {
+    padding-left: 5.2mm;
+    position: relative;
+    margin-bottom: 1.1mm;
+  }
+  .forbid li:last-child { margin-bottom: 0; }
+  .forbid li::before {
+    content: "✖";
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 900;
+  }
+
+  /* Старт роботи */
+  .oil-strip {
+    background: #fff6d6;
+    border: 1.4pt solid #e3b318;
+    border-radius: 6px;
+    padding: 2.2mm 3.5mm;
+    font-size: 10.3pt;
+    font-weight: 700;
+    margin-bottom: 2.5mm;
+  }
+
+  .start-box {
+    background: var(--blue-bg);
+    border: 1.4pt solid var(--blue-b);
+    border-radius: 7px;
+    padding: 3.2mm 4.2mm;
+  }
+  .start-box ol {
+    padding-left: 5.5mm;
+    font-size: 10.4pt;
+    line-height: 1.38;
+  }
+  .start-box li {
+    margin-bottom: 1.6mm;
+  }
+  .start-box li:last-child { margin-bottom: 0; }
+  .start-note {
+    margin-top: 2mm;
+    padding-top: 1.8mm;
+    border-top: 1pt dashed #9fb8ec;
+    font-size: 9.6pt;
+    color: #243454;
+  }
+
+  /* Безпека */
+  .safety {
+    background: var(--dark);
+    color: #fff;
+    border-radius: 8px;
+    padding: 3.2mm 4.5mm;
+    font-size: 9.8pt;
+    line-height: 1.36;
+  }
+  .safety div { margin-bottom: 1.5mm; }
+  .safety div:last-child { margin-bottom: 0; }
+  .safety b { color: var(--yellow); }
+
+  /* Штрафи */
+  .fine {
+    background: var(--yellow);
+    border: 2pt solid #111;
+    border-radius: 8px;
+    padding: 3.6mm 4.5mm;
+    color: #111;
+  }
+  .fine-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.4mm;
+    gap: 3mm;
+  }
+  .fine-head h2 {
+    font-size: 14.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .fine-head span {
+    background: #111;
+    color: var(--yellow);
+    font-weight: 800;
+    font-size: 8.8pt;
+    padding: 1.1mm 2.8mm;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .fine-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.8mm;
+  }
+  .fine-col {
+    background: rgba(255,255,255,0.84);
+    border-radius: 6px;
+    padding: 2.3mm 2.8mm;
+  }
+  .fine-sum {
+    font-size: 15.5pt;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .fine-txt {
+    font-size: 8.9pt;
+    line-height: 1.24;
+    margin-top: 1mm;
+  }
+
+  /* === СТОРІНКА 2 === */
+  .wash-grid {
+    display: grid;
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: 3mm;
+  }
+  .card {
+    border-radius: 7px;
+    padding: 2.6mm 3.3mm;
+    border: 1.3pt solid #ccd5e3;
+  }
+  .card.blue { background: var(--blue-bg); border-color: var(--blue-b); }
+  .card.orange { background: var(--orange-bg); border-color: var(--orange-b); }
+  .card h3 {
+    font-size: 10pt;
+    font-weight: 900;
+    margin-bottom: 1.5mm;
+    padding-bottom: 1mm;
+    border-bottom: 1pt solid rgba(0,0,0,0.12);
+  }
+  .card.blue h3 { color: var(--navy); }
+  .card.orange h3 { color: var(--orange); }
+  .card ul {
+    list-style: none;
+    font-size: 8.8pt;
+    line-height: 1.3;
+  }
+  .card li {
+    padding-left: 3.4mm;
+    position: relative;
+    margin-bottom: 1.1mm;
+  }
+  .card li:last-child { margin-bottom: 0; }
+  .card li::before {
+    content: "•";
+    position: absolute;
+    left: 0.4mm;
+    font-weight: 900;
+  }
+  .card.blue li::before { color: var(--navy); }
+  .card.orange li::before { color: var(--orange); }
+
+  .stages-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.6mm;
+    margin: 1.4mm 0;
+  }
+  .stage-pill {
+    background: #fff;
+    border: 1pt solid var(--orange-b);
+    border-radius: 4px;
+    padding: 1.2mm 1.8mm;
+    font-size: 7.9pt;
+    line-height: 1.2;
+  }
+  .stage-pill b {
+    display: block;
+    color: var(--orange);
+    font-size: 8.2pt;
+  }
+
+  /* 6 кроків у стовпчик */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2.3mm;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 3.3mm;
+    border: 1.2pt solid #d4dce8;
+    border-radius: 7px;
+    padding: 2.3mm 3.4mm;
+    background: #fff;
+  }
+  .step-n {
+    width: 8.2mm;
+    height: 8.2mm;
+    min-width: 8.2mm;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12pt;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.3mm;
+  }
+  .step h3 {
+    font-size: 10.6pt;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 0.5mm;
+  }
+  .step p {
+    font-size: 9.4pt;
+    line-height: 1.3;
+  }
+
+  /* Яскравий банер "ЗДАВАТИ З ВОДОЮ" */
+  .return-banner {
+    background: var(--yellow);
+    border: 2.5pt solid #111;
+    border-radius: 8px;
+    padding: 3mm 4.5mm;
+    text-align: center;
+    color: #111;
+  }
+  .return-banner .rb-main {
+    font-size: 14pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.15;
+  }
+  .return-banner .rb-sub {
+    font-size: 10pt;
+    font-weight: 800;
+    margin-top: 1mm;
+  }
+  .return-banner .rb-sub span {
+    background: var(--red);
+    color: #fff;
+    padding: 0.4mm 2mm;
+    border-radius: 3px;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 210mm;
+      height: 296mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <b>Друк (1 лист А4 з двох сторін):</b> Поля <b>Немає</b> • Масштаб <b>100%</b> • Галочка <b>«Фонова графіка»</b> • <b>Двосторонній друк</b>.
+    </div>
+    <button onclick="window.print()">🖨️ Друкувати / PDF</button>
+  </div>
+
+  <!-- ================= СТОРІНКА 1 ================= -->
+  <section class="page">
+
+    <header class="header">
+      <div>
+        <div class="sub">Фарбопульт {{#if item.model}}{{item.model}}{{else}}Profinstrument Pro 280 E{{/if}}</div>
+        <h1>ПАМ’ЯТКА ОРЕНДАРЯ</h1>
+      </div>
+      <div class="phone-box">
+        <div class="phone">+380 93 134 10 10</div>
+        <div class="phone-sub">Viber • Telegram • WhatsApp</div>
+      </div>
+    </header>
+
+    <!-- Заборонено -->
+    <div class="forbid">
+      <div class="sec-h">⛔ Заборонено</div>
+      <ul>
+        <li><b>2К (двокомпонентні) фарби</b>, шпаклівки, вапно/побілка, кварц/пісок, клей, бітум.</li>
+        <li><b>Знімати фільтри</b> або лити непроціджену фарбу.</li>
+        <li><b>Живити від дешевих неінверторних генераторів</b> та тонких нерозмотаних подовжувачів (згорить плата).</li>
+        <li><b>Мити корпус водою</b> (згорить плата) та <b>терти дисплей розчинником</b> (помутніє).</li>
+        <li><b>Вмикати насос всуху</b> (горять манжети) та <b>лишати з водою на морозі</b> (розірве насос).</li>
+      </ul>
+    </div>
+
+    <!-- Старт -->
+    <div>
+      <div class="sec-h">🚀 Старт: у насосі залита вода — виженіть її!</div>
+
+      <div class="oil-strip">
+        🛢️ Капніть 5–10 крапель масла в маслянку на шток поршня перед стартом і кожні 2–3 год!
+      </div>
+
+      <div class="start-box">
+        <ol>
+          <li>Процідіть фарбу. Товстий (забірний) шланг — у <b>відро з фарбою</b>, тонкий (обратку) — у <b>пусте відро</b>.</li>
+          <li>Кран на <b>«Злив»</b> (вниз), малий тиск (~¼ оберту). Вода вийде у пусте відро — щойно пішла чиста фарба, вимкніть і перекиньте тонкий шланг у фарбу.</li>
+          <li>Зніміть сопло, кран на <b>«Розпилення»</b> (вбік). Натисніть курок у <b>пусте відро</b> на малому тиску, поки вийдуть залишки води й повітря та піде фарба → скиньте тиск, ставте сопло і працюйте.</li>
+        </ol>
+        <div class="start-note">
+          🧪 <b>Якщо фарба на розчиннику</b> і вам критична навіть крапля вологи (глянцеві емалі/лаки) — перед кроком 1 проженіть через «Злив» і шланг <b>0,5 л розчинника з банки фарби</b> у пусте відро.
+        </div>
+      </div>
+    </div>
+
+    <!-- Безпека -->
+    <div class="safety">
+      <div>🔥 <b>ПОЖЕЖОНЕБЕЗПЕЧНО!</b> Двигун щітковий — <b>іскрить</b>. З розчинниками працюйте лише на вулиці або з потужною витяжкою, відро тримайте далі від мотора й без вогню поруч.</div>
+      <div>⚠️ <b>ТИСК 230 БАР ПРОБИВАЄ ШКІРУ!</b> Не направляйте пістолет на людей, не лізьте рукою до сопла. Перед зняттям сопла чи фільтра — завжди вимкніть апарат і скиньте тиск!</div>
+    </div>
+
+    <!-- Штрафи (дані тягнуться з Google-таблиці) -->
+    <div class="fine">
+      <div class="fine-head">
+        <h2>Відшкодування при поверненні</h2>
+        <span>ПЕРЕВІРЯЄМО НА ВОДІ ТА ОГЛЯДАЄМО ФІЛЬТРИ!</span>
+      </div>
+      <div class="fine-row">
+        <div class="fine-col">
+          <div class="fine-sum">{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}2 000{{/if}} грн</div>
+          <div class="fine-txt"><b>Лише за промивку/чищення</b> — мутна вода, забиті фільтри або фарба зовні на апараті.</div>
+        </div>
+        <div class="fine-col">
+          <div class="fine-sum">+ 1 000 грн</div>
+          <div class="fine-txt"><b>Заміна манжет насоса</b> — не тримає/не набирає тиск або підтікає по штоку (підсохла фарба / всуху).</div>
+        </div>
+        <div class="fine-col">
+          <div class="fine-sum">+ за фактом</div>
+          <div class="fine-txt"><b>Інші деталі</b> — фільтри, кран, сопло ({{#if item.nozzleCost}}{{item.nozzleCost|num}} грн{{else}}600 грн{{/if}} / Graco {{#if item.nozzleCostUsd}}${{item.nozzleCostUsd}}{{else}}$50{{/if}}), шланг, плата.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= СТОРІНКА 2 ================= -->
+  <section class="page">
+
+    <header class="header">
+      <div>
+        <div class="sub">Промийте апарат ОДРАЗУ після закінчення роботи!</div>
+        <h1>ПРОМИВКА ЗА 6 КРОКІВ</h1>
+      </div>
+      <div class="phone-box">
+        <div class="phone">+380 93 134 10 10</div>
+        <div class="phone-sub">Є питання? Телефонуйте!</div>
+      </div>
+    </header>
+
+    <div class="wash-grid">
+      <div class="card blue">
+        <h3>💧 Після ВОДНИХ фарб (акрил, латекс, ґрунт)</h3>
+        <ul>
+          <li><b>Мінімум 20 л чистої води</b> (2 повних відра) кімнатної температури — до 35°C.</li>
+          <li><span class="red">НЕ лийте гарячу воду / окріп</span> — свіжа фарба згортається в гумові грудки!</li>
+          <li><b>Fairy / миючий засіб НЕ додавати</b> (дає зайву піну в насосі).</li>
+          <li>Мити, доки з пістолета й обратки піде <b>повністю прозора вода</b> (не «молочна»).</li>
+        </ul>
+      </div>
+
+      <div class="card orange">
+        <h3>🧪 Після фарб на РОЗЧИННИКУ (алкід, ксилол тощо)</h3>
+        <ul>
+          <li><span class="red">ТІЛЬКИ розчинник, вказаний на банці фарби!</span> Заливати «будь-який під рукою» заборонено — фарба миттєво згорнеться і вб’є шланг та насос!</li>
+          <li><b>Етап 1 — 5 л правильного розчинника на 3 ємності:</b></li>
+        </ul>
+        <div class="stages-row">
+          <div class="stage-pill"><b>1. Брудна (~2 л)</b>Вигнати основну фарбу у злив</div>
+          <div class="stage-pill"><b>2. Середня (~2 л)</b>Прогнати кілька разів, змити залишки</div>
+          <div class="stage-pill"><b>3. Чиста (~1 л)</b>Фінально до чистого розчинника</div>
+        </div>
+        <ul>
+          <li><b>Етап 2 — Перехід на воду (20 л, обов’язково!):</b> коли фарби вже немає, промийте <b>10 л теплої води (~40°C) + 2–3 ст. л. Fairy</b> (змиває плівку), потім <b>10 л чистої води</b> (змиває піну).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h3>Скиньте тиск і зніміть сопло</h3>
+          <p>Вимкніть апарат → тиск на «0» → кран на <b>«Злив»</b> (вниз) → курок у відро → запобіжник. Зніміть сопло й соплотримач у воду/розчинник (<span class="red">не загубіть прокладку-сідло всередині!</span>).</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h3>Промийте насос (обратку)</h3>
+          <p>Обітріть забірник. Товстий шланг — у воду (або 1-шу ємність розчинника), тонкий — у пусте відро. Кран на <b>«Злив»</b>, малий тиск — ганяйте до чистої струї.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h3>Промийте шланг 15 м і пістолет</h3>
+          <p>Кран на <b>«Розпилення»</b> (вбік), малий тиск. Тримайте пістолет <b>всередині відра впритул до стінки</b>! Проженіть увесь об’єм зверху: <b>20 л води</b> або <b>3 ємності розчинника → 10 л води з Fairy → 10 л чистої води</b>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">4</div>
+        <div>
+          <h3>Вимийте ВСІ 3 фільтри та сопло</h3>
+          <p>Скиньте тиск і <span class="red">вийміть вилку з розетки!</span> Щіткою вимийте: <b>сітку забірника</b> • <b>фільтр і саму колбу на корпусі</b> (не загубіть пружину/прокладку!) • <b>фільтр у ручці пістолета</b> • <b>сопло</b> (голкою не тикати!).</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">5</div>
+        <div>
+          <h3>Фінальний прогін на чистій воді</h3>
+          <p>Зберіть усі фільтри назад. Проженіть <b>2–3 л чистої води</b> і <b>3–4 рази перемкніть кран «Злив ↔ Розпилення»</b> (вимиває фарбу з-під крана). Вода має бути ідеально прозора!</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">6</div>
+        <div>
+          <h3>Завершення та пакування</h3>
+          <p>Вимкніть апарат, скиньте тиск, вийміть шланги з відра. Корпус протріть вологою ганчіркою (не лийте воду на корпус!), шланг змотайте без заломів.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="return-banner">
+      <div class="rb-main">💧 Повертати апарат ІЗ ЧИСТОЮ ВОДОЮ в системі!</div>
+      <div class="rb-sub"><span>ВСУХУ НАСОС НЕ КРУТИТИ!</span> Не намагайтесь «висушити» — одразу горять манжети.</div>
+    </div>
+
+  </section>
+
+</body>
+</html>
