@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         SalesDrive (biks) Suite: Договір Оренди + Штрихкоди
 // @namespace    https://biks.salesdrive.me/
-// @version      6.6.1
-// @description  Помічник для SalesDrive: договори оренди (товари й тарифи — з Google-таблиці, шаблони — з GitHub-репозиторію) та штрихкоди на чеках PDF.
+// @version      6.8.0
+// @description  Помічник для SalesDrive: договори оренди, пам'ятки/інструкції (товари, тарифи й прив'язка інструкцій — з Google-таблиці, шаблони — з GitHub) та штрихкоди на чеках PDF.
 // @author       You & Sapan
 // @match        https://*.salesdrive.me/*
 // @grant        GM_addStyle
@@ -223,12 +223,13 @@
 
 
     // =========================================================================
-    // МОДУЛЬ 2: ГЕНЕРАТОР ДОГОВОРІВ ОРЕНДИ (CRM SALESDRIVE)
+    // МОДУЛЬ 2: ГЕНЕРАТОР ДОГОВОРІВ ОРЕНДИ ТА ПАМ'ЯТОК (CRM SALESDRIVE)
     //
-    // Скрипт — лише «рушій». Товари й тарифи живуть у Google-таблиці,
-    // шаблони та базовий конфіг — у GitHub-репозиторії:
-    //   rental_config.json        — посилання на таблицю, список шаблонів (tariffs — опціонально)
+    // Скрипт — лише «рушій». Товари, тарифи та файли інструкцій (колонка tutorial)
+    // живуть у Google-таблиці, шаблони та інструкції — у GitHub-репозиторії:
+    //   rental_config.json        — посилання на таблицю, список шаблонів
     //   template_*.html           — тексти договорів/актів з {{змінними}}
+    //   Tutorial-*.html           — пам'ятки/інструкції з {{змінними}} (задаються в таблиці)
     // =========================================================================
 
     const REPO_RAW = 'https://raw.githubusercontent.com/Crep3s/onesapan_orenda/main/';
@@ -828,7 +829,31 @@
             if (problems.length) warnings.push(`Товар ${where} вимкнено: ${problems.join('; ')}`);
             else items[key] = it;
         }
-        return { config, templates, items, warnings, pending: ctx.pending };
+
+        // Унікальні файли інструкцій із колонки «Інструкція (tutorial)» (кожен вантажиться 1 раз)
+        const tutorialFiles = new Set();
+        for (const it of Object.values(items)) {
+            const tf = it.tutorial || (templates[it.template] && templates[it.template].tutorial);
+            if (tf) tutorialFiles.add(tf);
+        }
+        const tutorials = {};
+        await Promise.all([...tutorialFiles].map(async file => {
+            try {
+                // Якщо файл новий (щойно з'явився після фонового оновлення таблиці), качаємо напряму
+                let tutCtx = ctx;
+                if (ctx.cacheOnly) {
+                    let hasCache = false;
+                    try { hasCache = localStorage.getItem(CACHE_PREFIX + file) != null; } catch { /* ignore */ }
+                    if (!hasCache) tutCtx = {};
+                }
+                tutorials[file] = { nodes: await loadResource(file, repoUrl(file), compileTemplate, warnings, tutCtx) };
+            } catch (e) {
+                tutorials[file] = { error: e.message };
+                warnings.push(`Інструкція «${file}» недоступна — ${e.message}`);
+            }
+        }));
+
+        return { config, templates, items, tutorials, warnings, pending: ctx.pending };
     }
 
     function matchItem(items, pageText) {
@@ -980,14 +1005,14 @@
     .calc-box .calc-warn { color: #b91c1c; font-weight: bold; }
     .btn-print { width: 100%; background: #2563eb; color: white; padding: 14px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; margin-top: 10px; box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
     .btn-print:hover { background: #1d4ed8; }
+    .btn-tutorial { width: 100%; background: #0f766e; color: white; padding: 11px; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; margin-top: 8px; box-shadow: 0 3px 8px rgba(15,118,110,0.22); }
+    .btn-tutorial:hover { background: #115e59; }
     .print-tip { font-size: 11px; color: #64748b; text-align: center; margin-top: 6px; line-height: 1.3; }
 
-    /* display: block замість column-flex — аркуші ніколи не зминаються й не наїжджають один на одного */
     .preview-area { flex-grow: 1; height: 100vh; overflow-y: auto; padding: 40px; position: relative; display: block; }
     .preview-msg { margin: 80px auto 0 auto; color: #64748b; font-size: 16px; text-align: center; max-width: 480px; line-height: 1.5; }
     .preview-msg.err { color: #b91c1c; }
 
-    /* Аркуш A4 — поля, інтервали та відступи керуються змінними для розумної автокомпоновки */
     .sheet { background: white; width: 210mm; min-height: 297mm; padding: var(--pad-y, 10mm) var(--pad-x, 15mm); box-shadow: 0 4px 15px rgba(0,0,0,0.15); font-family: "Times New Roman", Times, serif; font-size: 9.8pt; line-height: var(--lh, 1.15); color: #000; margin: 0 auto 30px auto; }
     .sheet h1 { font-size: 11.5pt; text-align: center; text-transform: uppercase; margin: 0 0 5px 0; }
     .sheet h2 { font-size: 9.8pt; text-transform: uppercase; margin-top: var(--h2-top, 6px); margin-bottom: 2px; border-bottom: 1px solid #000; padding-bottom: 1px; break-after: avoid; page-break-after: avoid; }
@@ -999,7 +1024,6 @@
     .fill-text { font-weight: bold; text-decoration: underline; }
     .page-break { page-break-before: always; break-before: page; }
 
-    /* Компактний аркуш та таблиці оснастки (бури, зубила тощо) */
     .sheet.sheet-compact { padding: var(--pad-y, 9.5mm) var(--pad-x, 14mm); font-size: 9.2pt; line-height: var(--lh, 1.13); }
     .sheet.sheet-compact h1 { font-size: 11.2pt; margin: 0 0 4px 0; }
     .sheet.sheet-compact h2 { font-size: 9.3pt; margin-top: var(--h2-top, 6px); margin-bottom: 2.5px; }
@@ -1107,16 +1131,14 @@
     <div class="form-group"><label>Адреса реєстрації (прописка)</label><input type="text" id="in_c_addr" placeholder="м. ..., вул. ..."></div>
     <div class="form-group"><label>Телефон клієнта</label><input type="text" id="in_c_phone" placeholder="+380..."></div>
 
-    <button type="button" class="btn-print">📥 Зберегти в PDF / Друк</button>
+    <button type="button" class="btn-print">📥 Зберегти в PDF / Друк договору</button>
+    <button type="button" class="btn-tutorial" id="btn_tutorial" style="display:none;">📖 Друкувати пам’ятку (інструкцію)</button>
     <div class="print-tip">💡 Оберіть у вікні <b>«Зберегти як PDF»</b> — браузер запам'ятає вибір назавжди.</div>
 </div>
 <div class="preview-area" id="preview"><div class="preview-msg">Завантаження каталогу та шаблонів…</div></div>
 </body>
 </html>`;
 
-    // Розумна автокомпоновка під 1 аркуш A4:
-    //   1) спершу м'яко стискає поля, міжрядковий інтервал та відступи (шрифт лишається 100%);
-    //   2) якщо цього замало — бінарним пошуком підбирає мінімальне зменшення шрифту (до minScale).
     function fitSheetsToA4(doc, win, minScale = 0.72) {
         const preview = doc.getElementById('preview');
         const probe = doc.createElement('div');
@@ -1124,8 +1146,6 @@
         (preview || doc.body).appendChild(probe);
         const a4Px = probe.getBoundingClientRect().height || (297 * 96 / 25.4);
         probe.remove();
-        // При друці Chrome верстає Times New Roman трохи ширше/вище, ніж на екрані,
-        // тому цілимось у 94% висоти A4 (~279 мм із 297 мм), щоб на друку точно не переліз жоден рядок.
         const limit = a4Px * 0.94;
         if (!(limit > 0)) return [];
 
@@ -1224,7 +1244,7 @@
     function initContractWindow(win, data, crm) {
         const doc = win.document;
         const $ = id => doc.getElementById(id);
-        let { config, templates, items } = data;
+        let { config, templates, items, tutorials } = data;
 
         function renderWarnings(list) {
             const box = $('warn');
@@ -1276,6 +1296,12 @@
         const curItem = () => items[sel.value] || null;
         const fieldsOf = it => it.fields || templates[it.template].fields || [];
         const curExtras = () => { const it = curItem(); return it ? extrasOf(templates[it.template]) : null; };
+        const curTutorial = () => {
+            const it = curItem();
+            if (!it) return null;
+            const file = it.tutorial || (templates[it.template] && templates[it.template].tutorial);
+            return file && tutorials && tutorials[file] ? { file, ...tutorials[file] } : null;
+        };
         const selectedExtras = new Set();
 
         function renderExtras() {
@@ -1431,11 +1457,13 @@
 
         function update() {
             $('box_post').style.display = isPost() ? 'block' : 'none';
+            const btnTut = $('btn_tutorial');
             const it = curItem();
             if (!it) {
                 ['out_days', 'out_price', 'out_deposit'].forEach(id => { $(id).textContent = '—'; });
                 ['out_rate', 'out_tariff', 'out_warn', 'out_fit'].forEach(id => { $(id).textContent = ''; });
                 $('out_extras_line').style.display = 'none';
+                btnTut.style.display = 'none';
                 doc.title = 'Договір оренди';
                 setMsg('Оберіть обладнання зліва, щоб побачити договір.');
                 return;
@@ -1452,6 +1480,9 @@
             $('out_extras_line').style.display = ctx.extras.count ? 'block' : 'none';
             $('out_extras').textContent = formatMoney(ctx.extras.total);
             doc.title = 'Договір оренди № ' + (ctx.docNum || '___') + (ctx.client.name ? ' — ' + ctx.client.name : '');
+
+            const tut = curTutorial();
+            btnTut.style.display = (tut && tut.nodes && !tut.error) ? 'block' : 'none';
 
             const tpl = templates[it.template];
             if (tpl.error) { setMsg('Шаблон недоступний: ' + tpl.error, true); return; }
@@ -1513,6 +1544,31 @@
             win.print();
         });
 
+        $('btn_tutorial').addEventListener('click', (e) => {
+            e.preventDefault();
+            const tut = curTutorial();
+            if (!tut || !tut.nodes) return;
+
+            let html;
+            try {
+                html = renderTemplate(tut.nodes, buildContext());
+            } catch (err) {
+                console.error(err);
+                win.alert('Помилка у шаблоні пам’ятки: ' + err.message);
+                return;
+            }
+
+            const tutWin = win.open('', '_blank');
+            if (!tutWin) {
+                win.alert('Будь ласка, дозвольте спливаючі вікна для цього сайту!');
+                return;
+            }
+            tutWin.document.open();
+            tutWin.document.write(html);
+            tutWin.document.close();
+            tutWin.setTimeout(() => { if (!tutWin.closed) tutWin.print(); }, 250);
+        });
+
         $('in_deposit').addEventListener('input', () => { $('in_deposit').dataset.dirty = '1'; });
 
         if (crm.itemKey && items[crm.itemKey]) sel.value = crm.itemKey;
@@ -1522,7 +1578,7 @@
         update();
 
         function applyFreshData(fresh, extraWarnings) {
-            ({ config, templates, items } = fresh);
+            ({ config, templates, items, tutorials } = fresh);
             renderWarnings([...fresh.warnings, ...extraWarnings]);
 
             const prevKey = sel.value;
