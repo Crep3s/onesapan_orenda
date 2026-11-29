@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пам’ятка — {{#if item.title}}{{item.title}}{{else}}Перфоратор Зеніт Профі ЗПП-1200/2 DFR{{/if}}</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  :root {
+    --navy: #14367a;
+    --blue-bg: #eef4ff;
+    --blue-b: #b8ceff;
+    --yellow: #f7be16;
+    --red: #c62828;
+    --red-bg: #fff2f2;
+    --dark: #161a22;
+    --text: #181c24;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #d5dbe5;
+    color: var(--text);
+    font-size: 10.8pt;
+    line-height: 1.36;
+  }
+  body > :not(.no-print):not(.page) { display: none !important; }
+
+  .no-print {
+    max-width: 210mm;
+    margin: 12px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    font-size: 13px;
+  }
+  .no-print button {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .page {
+    width: 210mm;
+    height: 296mm;
+    margin: 0 auto 14px auto;
+    background: #fff;
+    padding: 10mm 11mm;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Шапка */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4.2mm 5.2mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4mm;
+  }
+  .header .sub {
+    font-size: 9.5pt;
+    color: #bcd3ff;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 20.5pt;
+    font-weight: 900;
+    line-height: 1.08;
+    margin-top: 1px;
+  }
+  .header .phone-box {
+    text-align: right;
+    background: rgba(255,255,255,0.13);
+    padding: 2.2mm 4mm;
+    border-radius: 6px;
+  }
+  .header .phone {
+    font-size: 15pt;
+    font-weight: 900;
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+  .header .phone-sub {
+    font-size: 8.4pt;
+    color: #e4eeff;
+  }
+
+  .sec-h {
+    font-size: 12pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 2.4mm;
+  }
+
+  .red { color: var(--red); font-weight: 800; }
+
+  /* 1. Заборонено */
+  .forbid {
+    background: var(--red-bg);
+    border: 2.2pt solid var(--red);
+    border-radius: 8px;
+    padding: 4mm 5mm;
+  }
+  .forbid .sec-h {
+    color: var(--red);
+    margin-bottom: 2.2mm;
+  }
+  .forbid ul {
+    list-style: none;
+    font-size: 10.8pt;
+    line-height: 1.42;
+  }
+  .forbid li {
+    padding-left: 5.5mm;
+    position: relative;
+    margin-bottom: 1.8mm;
+  }
+  .forbid li:last-child { margin-bottom: 0; }
+  .forbid li::before {
+    content: "✖";
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 900;
+  }
+
+  /* 2. 4 режими + заміна DFR */
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.6mm;
+    margin-bottom: 2.8mm;
+  }
+  .mode-card {
+    background: var(--blue-bg);
+    border: 1.3pt solid var(--blue-b);
+    border-radius: 7px;
+    padding: 3mm 3mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mode-card .m-title {
+    font-size: 10pt;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1.4mm;
+  }
+  .mode-card .m-desc {
+    font-size: 9pt;
+    line-height: 1.28;
+    margin-bottom: 2mm;
+  }
+  .mode-card .m-tag {
+    font-size: 8.2pt;
+    font-weight: 800;
+    padding: 1mm 1.8mm;
+    border-radius: 4px;
+    text-align: center;
+    background: var(--navy);
+    color: #fff;
+  }
+  .mode-card .m-tag.warn {
+    background: var(--red);
+  }
+  .mode-card .m-tag.neutral {
+    background: #475569;
+  }
+
+  .dfr-strip {
+    background: #fff6d6;
+    border: 1.4pt solid #e3b318;
+    border-radius: 6px;
+    padding: 2.5mm 3.8mm;
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  /* 3. Коротко про роботу та безпеку */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8mm;
+  }
+  .tip-card {
+    background: #f8fafc;
+    border: 1.2pt solid #cbd5e1;
+    border-radius: 7px;
+    padding: 3mm 3.6mm;
+    font-size: 9.7pt;
+    line-height: 1.35;
+  }
+  .tip-card .t-title {
+    display: block;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 10.3pt;
+    margin-bottom: 0.8mm;
+  }
+
+  /* 4. Штрафи */
+  .fine {
+    background: var(--yellow);
+    border: 2.2pt solid #111;
+    border-radius: 8px;
+    padding: 4mm 4.8mm;
+    color: #111;
+  }
+  .fine-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.6mm;
+    gap: 3mm;
+  }
+  .fine-head h2 {
+    font-size: 14.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .fine-head span {
+    background: #111;
+    color: var(--yellow);
+    font-weight: 800;
+    font-size: 8.8pt;
+    padding: 1.2mm 3mm;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .fine-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+  .fine-col {
+    background: rgba(255,255,255,0.88);
+    border-radius: 6px;
+    padding: 2.8mm 3.2mm;
+  }
+  .fine-sum {
+    font-size: 15.5pt;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .fine-txt {
+    font-size: 9.3pt;
+    line-height: 1.28;
+    margin-top: 1.2mm;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 210mm;
+      height: 296mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <b>Друк (1 сторінка А4):</b> Поля <b>Немає</b> • Масштаб <b>100%</b> • Галочка <b>«Фонова графіка»</b>.
+    </div>
+    <button onclick="window.print()">🖨️ Друкувати / PDF</button>
+  </div>
+
+  <section class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div>
+        <div class="sub">{{#if item.title}}{{item.title}}{{else}}Перфоратор Зеніт Профі ЗПП-1200/2 DFR{{/if}} (1200 Вт • 3,8 Дж)</div>
+        <h1>ПАМ’ЯТКА ОРЕНДАРЯ</h1>
+      </div>
+      <div class="phone-box">
+        <div class="phone">+380 93 134 10 10</div>
+        <div class="phone-sub">Viber • Telegram • WhatsApp</div>
+      </div>
+    </header>
+
+    <!-- 5 головних заборон -->
+    <div class="forbid">
+      <div class="sec-h">⛔ 5 правил, щоб не зламати перфоратор і не платити за ремонт</div>
+      <ul>
+        <li><b>3-кулачковий патрон DFR — <span class="red">ТІЛЬКИ без удару!</span></b> Удар миттєво його розбиває.</li>
+        <li><b>Режими й реверс — ТІЛЬКИ після повної зупинки мотора</b> (на ходу зрізає шестерні та горять щітки).</li>
+        <li><b>Бури від Ø 20 мм у важкому бетоні — ТІЛЬКИ після тонкого бура:</b> спершу пройдіть Ø 10–12 мм, потім розширюйте.</li>
+        <li><b>Не перегрівайте і не тисніть усією вагою:</b> 5–10 хв роботи → 2–3 хв паузи; кожні 3–5 см витягуйте бур, щоб викинути пил.</li>
+        <li><b>Чистий хвостовик і обережно з арматурою:</b> не вставляйте брудні бури в патрон; влучили в метал звичайним буром — не давіть (відлетить напайка).</li>
+      </ul>
+    </div>
+
+    <!-- Режими та заміна патронів -->
+    <div>
+      <div class="sec-h">⚙️ Режими роботи та патрони DFR</div>
+
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div>
+            <div class="m-title">1. Свердління</div>
+            <div class="m-desc">Дерево, метал, коронки, гіпс (без удару).</div>
+          </div>
+          <div class="m-tag">3-кулачковий DFR</div>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <div class="m-title">2. Буріння (удар)</div>
+            <div class="m-desc">Бетон, цегла, камінь.</div>
+          </div>
+          <div class="m-tag warn">ТІЛЬКИ SDS-Plus</div>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <div class="m-title">3. Поворот зубила</div>
+            <div class="m-desc">Виставити кут лопатки → перемкнути в режим удару.</div>
+          </div>
+          <div class="m-tag neutral">Не для роботи!</div>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <div class="m-title">4. Довбання</div>
+            <div class="m-desc">Плитка, штукатурка, штроби (піка / лопатка).</div>
+          </div>
+          <div class="m-tag warn">ТІЛЬКИ SDS-Plus</div>
+        </div>
+      </div>
+
+      <div class="dfr-strip">
+        🔄 Заміна патрона DFR: вимкніть із розетки → поверніть фіксуюче кільце біля основи → зніміть → вставте інший до клацання.
+      </div>
+    </div>
+
+    <!-- Корисні дрібниці -->
+    <div>
+      <div class="sec-h">🛡️ Безпека та дрібниці в роботі</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="t-title">🔩 Посадка бура SDS-Plus</div>
+          Вставляйте з легким провертанням до клацання і потягніть на себе. Невеликий поздовжній люфт (~1 см) — це норма.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">⚠️ Заклинило бур (тріщить муфта)</div>
+          Тримайте перфоратор <b>обома руками</b>. Почули тріск запобіжної муфти — негайно відпустіть курок!
+        </div>
+        <div class="tip-card">
+          <div class="t-title">🧹 Буріння стелі</div>
+          Пил зверху сиплеться прямо в патрон. Одягайте на бур пилозбірник (підійде навіть обрізана пляшка) і витирайте хвостовик.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">⚡ Проводка, очі та подовжувач</div>
+          Не буріть вертикально над/під розетками й вимикачами. Працюйте в окулярах. Подовжувач на котушці розмотуйте повністю.
+        </div>
+      </div>
+    </div>
+
+    <!-- Відшкодування (тягнеться з Google-таблиці) -->
+    <div class="fine">
+      <div class="fine-head">
+        <h2>Відшкодування при поверненні</h2>
+        <span>ПЕРЕВІРЯЄМО ВСІ РЕЖИМИ, ПАТРОНИ ТА БУРИ!</span>
+      </div>
+      <div class="fine-row">
+        <div class="fine-col">
+          <div class="fine-sum">{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}200{{/if}} грн</div>
+          <div class="fine-txt"><b>Брудний інструмент</b> — повернення в пилу/розчині (протріть вологою ганчіркою, водою не мийте!).</div>
+        </div>
+        <div class="fine-col">
+          <div class="fine-sum">Ціна бура</div>
+          <div class="fine-txt"><b>Зіпсований бур/зубило</b> — скол напайки, вигин, посиніння, розбитий хвостовик.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>
