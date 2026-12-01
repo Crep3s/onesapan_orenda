@@ -59,8 +59,9 @@
             "perDay": true,
             "items": [
               { "id": "p1", "name": "Бур SDS-Plus 8×540×600 мм",                 "rent": 50,  "replace": 200 },
-              { "id": "p2", "name": "Бур APRO S4 SDS-Plus 25×400×460 мм",         "rent": 100, "replace": 550 },
-              { "id": "p3", "name": "Бур Bosch EXPERT SDS-Plus-7X 14×300×365 мм", "rent": 100, "replace": 850 }
+              { "id": "p3", "name": "Бур YATO X-Tip SDS-Plus 16×490×600 мм",     "rent": 80,  "replace": 420 },
+              { "id": "p4", "name": "Бур APRO S4 SDS-Plus 25×400×460 мм",        "rent": 100, "replace": 550 },
+              { "id": "p2", "name": "Бур Bosch EXPERT SDS-Plus-7X 14×300×365 мм", "rent": 100, "replace": 850 }
             ]
           }
         ]
