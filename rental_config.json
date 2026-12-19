@@ -75,6 +75,14 @@
       "fields": [
         { "key": "kit", "label": "Комплектація", "type": "textarea" }
       ]
+    },
+    "laser_cube3d": {
+      "title": "Лазерні рівні",
+      "file": "template_laser_cube3d.html",
+      "tutorial": "Tutorial-laser-cube3d.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
     }
   }
 }
