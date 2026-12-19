@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пам’ятка — {{#if item.title}}{{item.title}}{{else}}Лазерний рівень Huepar S04CG 4D + приймач{{/if}}</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  :root {
+    --navy: #14367a;
+    --blue-bg: #eef4ff;
+    --blue-b: #b8ceff;
+    --green: #0f766e;
+    --green-bg: #ecfdf5;
+    --green-b: #99f6e4;
+    --yellow: #f7be16;
+    --red: #c62828;
+    --red-bg: #fff2f2;
+    --dark: #161a22;
+    --text: #181c24;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #d5dbe5;
+    color: var(--text);
+    font-size: 10.2pt;
+    line-height: 1.32;
+  }
+  body > :not(.no-print):not(.page) { display: none !important; }
+
+  .no-print {
+    max-width: 210mm;
+    margin: 12px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    font-size: 13px;
+  }
+  .no-print button {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .page {
+    width: 210mm;
+    height: 296mm;
+    margin: 0 auto 14px auto;
+    background: #fff;
+    padding: 9mm 10.5mm;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Шапка */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 3.8mm 5mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4mm;
+  }
+  .header .sub {
+    font-size: 9pt;
+    color: #bcd3ff;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 19.5pt;
+    font-weight: 900;
+    line-height: 1.08;
+    margin-top: 1px;
+  }
+  .header .phone-box {
+    text-align: right;
+    background: rgba(255,255,255,0.13);
+    padding: 2mm 3.8mm;
+    border-radius: 6px;
+  }
+  .header .phone {
+    font-size: 14.5pt;
+    font-weight: 900;
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+  .header .phone-sub {
+    font-size: 8.2pt;
+    color: #e4eeff;
+  }
+
+  .sec-h {
+    font-size: 11.4pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 2mm;
+  }
+
+  .red { color: var(--red); font-weight: 800; }
+
+  /* 1. Заборонено */
+  .forbid {
+    background: var(--red-bg);
+    border: 2pt solid var(--red);
+    border-radius: 8px;
+    padding: 3.3mm 4.5mm;
+  }
+  .forbid .sec-h {
+    color: var(--red);
+    margin-bottom: 1.6mm;
+  }
+  .forbid ul {
+    list-style: none;
+    font-size: 9.9pt;
+    line-height: 1.35;
+  }
+  .forbid li {
+    padding-left: 5mm;
+    position: relative;
+    margin-bottom: 1.2mm;
+  }
+  .forbid li:last-child { margin-bottom: 0; }
+  .forbid li::before {
+    content: "✖";
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 900;
+  }
+
+  /* 2. Режими роботи + Приймач */
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5mm;
+    margin-bottom: 2.3mm;
+  }
+  .mode-card {
+    background: var(--blue-bg);
+    border: 1.3pt solid var(--blue-b);
+    border-radius: 7px;
+    padding: 2.6mm 3mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mode-card.receiver {
+    background: var(--green-bg);
+    border-color: var(--green-b);
+  }
+  .mode-card .m-title {
+    font-size: 9.8pt;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1.2mm;
+  }
+  .mode-card.receiver .m-title { color: var(--green); }
+  .mode-card .m-desc {
+    font-size: 8.8pt;
+    line-height: 1.28;
+    margin-bottom: 1.8mm;
+  }
+  .mode-card .m-tag {
+    font-size: 8pt;
+    font-weight: 800;
+    padding: 0.9mm 1.8mm;
+    border-radius: 4px;
+    text-align: center;
+    background: var(--navy);
+    color: #fff;
+  }
+  .mode-card.receiver .m-tag { background: var(--green); }
+  .mode-card .m-tag.neutral { background: #475569; }
+
+  .lock-strip {
+    background: #fff6d6;
+    border: 1.4pt solid #e3b318;
+    border-radius: 6px;
+    padding: 2.2mm 3.5mm;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  /* 3. Неочевидні нюанси */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4mm;
+  }
+  .tip-card {
+    background: #f8fafc;
+    border: 1.2pt solid #cbd5e1;
+    border-radius: 7px;
+    padding: 2.5mm 3.2mm;
+    font-size: 9.1pt;
+    line-height: 1.32;
+  }
+  .tip-card .t-title {
+    display: block;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 9.8pt;
+    margin-bottom: 0.6mm;
+  }
+
+  /* 4. Чекліст повернення */
+  .checklist {
+    background: var(--dark);
+    color: #fff;
+    border-radius: 7px;
+    padding: 2.6mm 4mm;
+    font-size: 9pt;
+    line-height: 1.32;
+  }
+  .checklist b { color: var(--yellow); }
+
+  /* 5. Відшкодування */
+  .fine {
+    background: var(--yellow);
+    border: 2pt solid #111;
+    border-radius: 8px;
+    padding: 3.3mm 4.2mm;
+    color: #111;
+  }
+  .fine-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.1mm;
+    gap: 3mm;
+  }
+  .fine-head h2 {
+    font-size: 13.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .fine-head span {
+    background: #111;
+    color: var(--yellow);
+    font-weight: 800;
+    font-size: 8.4pt;
+    padding: 1mm 2.6mm;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .fine-row {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 1.3fr;
+    gap: 2.5mm;
+  }
+  .fine-col {
+    background: rgba(255,255,255,0.88);
+    border-radius: 6px;
+    padding: 2.2mm 2.7mm;
+  }
+  .fine-sum {
+    font-size: 14pt;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .fine-txt {
+    font-size: 8.5pt;
+    line-height: 1.24;
+    margin-top: 0.9mm;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 210mm;
+      height: 296mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <b>Друк (1 сторінка А4):</b> Поля <b>Немає</b> • Масштаб <b>100%</b> • Галочка <b>«Фонова графіка»</b>.
+    </div>
+    <button onclick="window.print()">🖨️ Друкувати / PDF</button>
+  </div>
+
+  <section class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div>
+        <div class="sub">{{#if item.title}}{{item.title}}{{else}}Лазерний рівень Huepar S04CG 4D (16 ліній) + приймач{{/if}}</div>
+        <h1>ПАМ’ЯТКА ОРЕНДАРЯ</h1>
+      </div>
+      <div class="phone-box">
+        <div class="phone">+380 93 134 10 10</div>
+        <div class="phone-sub">Viber • Telegram • WhatsApp</div>
+      </div>
+    </header>
+
+    <!-- Головні заборони -->
+    <div class="forbid">
+      <div class="sec-h">⛔ 6 правил, щоб не збити точність і не платити за ремонт</div>
+      <ul>
+        <li><b>Ніколи не переносьте рівень із розблокованим маятником!</b> Перед кожною перестановкою чи вкладанням у кейс — боковий повзунок у <span class="red">LOCK (замок закрито)</span>.</li>
+        <li><b><span class="red">НЕ підключайте зарядку Type-C</span>, якщо всередині стоять батарейки AA!</b> Заряджати в приладі можна ЛИШЕ комплектний Li-Ion акумулятор (штатним блоком 5 В).</li>
+        <li><b>Не вішайте на магніт без страховки:</b> на тонкому профілі ГКЛ чи фарбованій поверхні магніт може з’їхати — фіксуйте кронштейн саморізом або ставте на надійну основу.</li>
+        <li><b>IP54 — це захист від пилу й крапель, а НЕ водонепроникність:</b> не працюйте під дощем, не мийте водою, ховайте вежі під час ґрунтування/шпаклювання/фарбування.</li>
+        <li><b>Не шкрябайте скло веж і не тріть екран розчинником/ацетоном</b> — тільки суха або ледь волога м’яка серветка (мікрофібра).</li>
+        <li><b>Очі та камери:</b> не дивіться на прямий зелений промінь (520 нм) і не світіть впритул у камеру смартфона (може випалити матрицю).</li>
+      </ul>
+    </div>
+
+    <!-- Режими роботи -->
+    <div>
+      <div class="sec-h">⚙️ Як працюють 3 головні режими (часті питання)</div>
+
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div>
+            <div class="m-title">1. Самовирівнювання</div>
+            <div class="m-desc">Повзунок у <b>UNLOCK</b> → рівень сам виставляється за 3 с. Якщо нахил &gt; 4° — пищить і блимає (поставте рівніше).</div>
+          </div>
+          <div class="m-tag">Горизонт і вертикаль</div>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <div class="m-title">2. Похилі лінії (сходи)</div>
+            <div class="m-desc">Повзунок лишається в <b>LOCK</b> → затисніть кнопку живлення на 2–3 с. <b>Повільне блимання раз на 5 с — це норма</b> (нагадування, що авторівень вимкнено).</div>
+          </div>
+          <div class="m-tag neutral">Маятник заблоковано</div>
+        </div>
+
+        <div class="mode-card receiver">
+          <div>
+            <div class="m-title">3. Лазерний приймач (вулиця / до 60 м)</div>
+            <div class="m-desc"><b>Чому приймач не бачить промінь?</b> Увімкніть на рівні <b>Імпульсний режим (Pulse / кнопка P)</b>! Лінії стануть трохи тьмянішими — тепер приймач їх ловить.</div>
+          </div>
+          <div class="m-tag">Обов’язково Pulse (P)!</div>
+        </div>
+      </div>
+
+      <div class="lock-strip">
+        🔒 Золоте правило: попрацювали → перевели повзунок у <b>LOCK</b> → перевірили, що приймач вимкнений → поклали все в кейс.
+      </div>
+    </div>
+
+    <!-- Неочевидні нюанси -->
+    <div>
+      <div class="sec-h">💡 Неочевидні нюанси, які економлять час і гроші</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="t-title">🔋 Робота від розетки 220 В без акумулятора</div>
+          Якщо акумулятор сів — вийміть його й увімкніть рівень напряму від комплектного блока живлення Type-C (5 В). Зарядки зі швидкою зарядкою (PD/QC від ноутбуків) не використовуйте.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">📡 Як ловити промінь приймачем</div>
+          Спрямуйте <b>темне віконце-датчик</b> на прилад. Кнопка точності перемикає режим «грубо / точно». У ручному (похилому) режимі приймач може не спрацьовувати — працюйте в самовирівнюванні + Pulse.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">❄️ Мороз і конденсат</div>
+          Прилад працює до −10 °C, але на холоді акумулятор сідає в 2–3 рази швидше. Занесли з морозу в тепло — <b>не вмикайте 30–60 хв</b>, дайте прогрітися в закритому кейсі!
+        </div>
+        <div class="tip-card">
+          <div class="t-title">📱 Керування + різьба 1/4" і мікроліфт</div>
+          Площини перемикаються кнопками на корпусі, <b>пультом ДК</b> або через <b>Bluetooth</b> (додаток Huepar). Гвинт штатива (1/4") закручуйте без перекосу; на підйомник-домкрат не тисніть зверху.
+        </div>
+      </div>
+    </div>
+
+    <!-- Чекліст повернення -->
+    <div class="checklist">
+      📦 <b>Не забудьте на об’єкті дрібниці (перевірте перед здачею):</b> рівень (у LOCK) • <b>лазерний приймач + тримач на рейку</b> • магнітний кронштейн + <b>металева пластина зі стіни!</b> • підйомник-домкрат • <b>пульт ДК</b> • акумулятор Li-Ion • <b>відсік під 4×AA</b> • блок живлення + кабель Type-C • <b>зелена мішень</b> • кейс.
+    </div>
+
+    <!-- Відшкодування -->
+    <div class="fine">
+      <div class="fine-head">
+        <h2>Відшкодування при поверненні</h2>
+        <span>ПЕРЕВІРЯЄМО 4 ПЛОЩИНИ, ТОЧНІСТЬ, ПРИЙМАЧ ТА КОМПЛЕКТНІСТЬ!</span>
+      </div>
+      <div class="fine-row">
+        <div class="fine-col">
+          <div class="fine-sum">{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}200{{/if}} грн</div>
+          <div class="fine-txt"><b>Брудний комплект</b> — будівельний пил, сліди шпаклівки чи фарби на корпусі/кейсі.</div>
+        </div>
+        <div class="fine-col">
+          <div class="fine-sum">від 600 грн</div>
+          <div class="fine-txt"><b>Юстування / ремонт</b> — збиття точності після удару чи перевезення без LOCK; биті вежі — за прайсом СЦ.</div>
+        </div>
+        <div class="fine-col">
+          <div class="fine-sum">За прайсом</div>
+          <div class="fine-txt"><b>Втрата дрібниць:</b> приймач 1 700 (тримач 300) • АКБ 650 • кронштейн 600 (пластина 150) • ліфт/пульт 350 • БЖ 300 • відсік AA 250 • мішень 150.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>
