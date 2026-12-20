@@ -83,6 +83,177 @@
       "fields": [
         { "key": "kit", "label": "Комплектація", "type": "textarea" }
       ]
+    },
+    "vacuum_karcher": {
+      "title": "Пилососи будівельні",
+      "file": "template_vacuum_karcher.html",
+      "tutorial": "Tutorial-vacuum-karcher.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "metal_saw_makita": {
+      "title": "Пилки монтажні",
+      "file": "template_metal_saw_makita.html",
+      "tutorial": "Tutorial-metal-saw-makita.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "perforator_m18": {
+      "title": "Перфоратори",
+      "file": "template_perforator_m18.html",
+      "tutorial": "Tutorial-perforator-m18.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ],
+      "extras": {
+        "title": "🔋🔩 Живлення M18 та бури/зубила для PDF (необов'язково)",
+        "hint": "Позначте додатковий АКБ, зарядне та бури/зубила (або залиште порожнім, щоб відмітити ручкою). Ці позиції НЕ входять у базову суму договору — фіксуються окремо в Акті.",
+        "groups": [
+          {
+            "title": "А. Додаткове живлення Milwaukee M18 (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Живлення M18 (подобово)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "m18_bat", "name": "Додатковий АКБ Milwaukee M18 REDLITHIUM XC5.0 (5.0 А·год)", "rent": 80, "replace": 5800 },
+              { "id": "m18_chg", "name": "Зарядний пристрій Milwaukee M18/M12",                        "rent": 40, "replace": 4500 }
+            ]
+          },
+          {
+            "title": "Б. Стандартні бури та зубила SDS-Plus (доплата +20 грн за 1 шт. разово на весь строк оренди):",
+            "sidebarTitle": "Стандартні бури (+20 грн на всю оренду)",
+            "columns": 2,
+            "perDay": false,
+            "items": [
+              { "id": "b1",  "name": "Бур Haisser 4×50×110 мм",           "rent": 20, "replace": 110 },
+              { "id": "b2",  "name": "Бур Expert 5×50×110 мм",            "rent": 20, "replace": 70 },
+              { "id": "b3",  "name": "Бур Irwin Speedhammer 6×50×110 мм", "rent": 20, "replace": 100 },
+              { "id": "b4",  "name": "Бур Compass 6×100×160 мм",          "rent": 20, "replace": 70 },
+              { "id": "b5",  "name": "Бур SDS-Plus 8×100×160 мм",         "rent": 20, "replace": 70 },
+              { "id": "b6",  "name": "Бур A.T.T. 8×250×310 мм",           "rent": 20, "replace": 100 },
+              { "id": "b7",  "name": "Бур SDS-Plus 10×50×110 мм",         "rent": 20, "replace": 70 },
+              { "id": "b8",  "name": "Бур SDS-Plus 10×100×160 мм",        "rent": 20, "replace": 80 },
+              { "id": "b9",  "name": "Бур Bosch S4L 10×100×160 мм",       "rent": 20, "replace": 200 },
+              { "id": "b10", "name": "Бур Bosch S4L 10×150×210 мм",       "rent": 20, "replace": 200 },
+              { "id": "b11", "name": "Бур X-Treme 10×250×310 мм",         "rent": 20, "replace": 100 },
+              { "id": "b12", "name": "Бур Haisser S4 12×250×310 мм",      "rent": 20, "replace": 250 },
+              { "id": "b13", "name": "Зубило-піка SDS-Plus 14×250 мм",    "rent": 20, "replace": 120 },
+              { "id": "b14", "name": "Зубило плоске SDS-Plus 20×250 мм",  "rent": 20, "replace": 120 }
+            ]
+          },
+          {
+            "title": "В. Великогабаритні та професійні бури SDS-Plus (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Великі / Профі бури (подобово)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "p1", "name": "Бур SDS-Plus 8×540×600 мм",                 "rent": 50,  "replace": 200 },
+              { "id": "p2", "name": "Бур Bosch EXPERT SDS-Plus-7X 14×300×365 мм", "rent": 100, "replace": 850 },
+              { "id": "p3", "name": "Бур YATO X-Tip SDS-Plus 16×490×600 мм",     "rent": 80,  "replace": 420 },
+              { "id": "p4", "name": "Бур APRO S4 SDS-Plus 25×400×460 мм",        "rent": 100, "replace": 550 }
+            ]
+          }
+        ]
+      }
+    },
+    "grinder_m18": {
+      "title": "Болгарки (КШМ)",
+      "file": "template_grinder_m18.html",
+      "tutorial": "Tutorial-grinder-m18.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ],
+      "extras": {
+        "title": "🔋🔩 Живлення M18 та перехідник M14 для PDF (необов'язково)",
+        "hint": "Обрані позиції НЕ входять у базову суму договору — лише відмічаються в Акті.",
+        "groups": [
+          {
+            "title": "А. Додаткове живлення Milwaukee M18 (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Живлення M18 (подобово)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "m18_bat", "name": "Додатковий АКБ Milwaukee M18 REDLITHIUM XC5.0 (5.0 А·год)", "rent": 80, "replace": 5800 },
+              { "id": "m18_chg", "name": "Зарядний пристрій Milwaukee M18/M12",                        "rent": 40, "replace": 4500 }
+            ]
+          },
+          {
+            "title": "Б. Оснастка шпинделя (разово на весь строк оренди):",
+            "sidebarTitle": "Перехідник шпинделя (разово)",
+            "columns": 1,
+            "perDay": false,
+            "items": [
+              { "id": "m18_adp", "name": "Перехідник шпинделя 5/8\"-11 → M14 (під чашки, щітки, коронки)", "rent": 20, "replace": 450 }
+            ]
+          }
+        ]
+      }
+    },
+    "drill_m18": {
+      "title": "Шуруповерти та імпакти",
+      "file": "template_cordless_drill.html",
+      "tutorial": "Tutorial-cordless-drill.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ],
+      "extras": {
+        "title": "🔋 Додаткове живлення M18 для PDF (необов'язково)",
+        "hint": "Обрані позиції НЕ входять у базову суму договору — лише відмічаються в Акті.",
+        "groups": [
+          {
+            "title": "Додаткове живлення Milwaukee M18 (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Живлення M18 (подобово)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "m18_bat", "name": "Додатковий АКБ Milwaukee M18 REDLITHIUM XC5.0 (5.0 А·год)", "rent": 80, "replace": 5800 },
+              { "id": "m18_chg", "name": "Зарядний пристрій Milwaukee M18/M12",                        "rent": 40, "replace": 4500 }
+            ]
+          }
+        ]
+      }
+    },
+    "drill_bosch": {
+      "title": "Шуруповерти та імпакти",
+      "file": "template_cordless_drill.html",
+      "tutorial": "Tutorial-cordless-drill.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "jigsaw": {
+      "title": "Лобзики",
+      "file": "template_jigsaw.html",
+      "tutorial": "Tutorial-jigsaw.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "heat_gun": {
+      "title": "Фени технічні",
+      "file": "template_heat_gun.html",
+      "tutorial": "Tutorial-heat-gun.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "stapler": {
+      "title": "Степлери",
+      "file": "template_stapler.html",
+      "tutorial": "Tutorial-stapler.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
+    },
+    "multimeter": {
+      "title": "Вимірювальні прилади",
+      "file": "template_multimeter.html",
+      "tutorial": "Tutorial-multimeter.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ]
     }
   }
 }
