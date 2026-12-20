@@ -6,7 +6,7 @@
 <title>Пам’ятка — {{#if item.title}}{{item.title}}{{else}}Kärcher NT 30/1 Tact Te L{{/if}}</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  :root { --navy: #14367a; --blue-bg: #eef4ff; --blue-b: #b8ceff; --yellow: #f7be16; --red: #c62828; --red-bg: #fff2f2; --text: #181c24; }
+  :root { --navy: #14367a; --blue-bg: #eef4ff; --blue-b: #b8ceff; --green: #0f766e; --green-bg: #ecfdf5; --green-b: #99f6e4; --yellow: #f7be16; --red: #c62828; --red-bg: #fff2f2; --text: #181c24; }
   body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #d5dbe5; color: var(--text); font-size: 10.4pt; line-height: 1.34; }
   body > :not(.no-print):not(.page) { display: none !important; }
   .no-print { max-width: 210mm; margin: 12px auto; background: #fff; border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); font-size: 13px; }
@@ -28,10 +28,12 @@
   .forbid li::before { content: "✖"; position: absolute; left: 0; color: var(--red); font-weight: 900; }
   .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; margin-bottom: 2.6mm; }
   .mode-card { background: var(--blue-bg); border: 1.3pt solid var(--blue-b); border-radius: 7px; padding: 2.8mm 3.2mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .mode-card.wet { background: var(--green-bg); border-color: var(--green-b); }
   .mode-card .m-title { font-size: 10pt; font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 1.2mm; }
+  .mode-card.wet .m-title { color: var(--green); }
   .mode-card .m-desc { font-size: 9pt; line-height: 1.3; margin-bottom: 2mm; }
   .mode-card .m-tag { font-size: 8.2pt; font-weight: 800; padding: 1mm 1.8mm; border-radius: 4px; text-align: center; background: var(--navy); color: #fff; }
-  .mode-card .m-tag.warn { background: var(--red); }
+  .mode-card.wet .m-tag { background: var(--green); }
   .lock-strip { background: #fff6d6; border: 1.4pt solid #e3b318; border-radius: 6px; padding: 2.4mm 3.6mm; font-size: 9.6pt; font-weight: 700; }
   .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
   .tip-card { background: #f8fafc; border: 1.2pt solid #cbd5e1; border-radius: 7px; padding: 2.8mm 3.4mm; font-size: 9.3pt; line-height: 1.33; }
@@ -40,7 +42,7 @@
   .fine-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.4mm; gap: 3mm; }
   .fine-head h2 { font-size: 13pt; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
   .fine-head span { background: #111; color: var(--yellow); font-weight: 800; font-size: 8.4pt; padding: 1.1mm 2.6mm; border-radius: 4px; white-space: nowrap; }
-  .fine-row { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 2.8mm; }
+  .fine-row { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 2.8mm; }
   .fine-col { background: rgba(255,255,255,0.88); border-radius: 6px; padding: 2.5mm 3mm; }
   .fine-sum { font-size: 14pt; font-weight: 900; line-height: 1.1; }
   .fine-txt { font-size: 8.8pt; line-height: 1.28; margin-top: 1mm; }
@@ -69,41 +71,32 @@
     <div class="forbid">
       <div class="sec-h">⛔ 5 правил, щоб не вбити фільтр і турбіну</div>
       <ul>
-        <li><b><span class="red">НЕ збирайте воду й мокрий пил!</span></b> У пилососі стоїть звичайний паперовий фільтр — від вологи він розмокає і пропускає бруд прямо в турбіну.</li>
-        <li><b><span class="red">НЕ вмикайте пилосос без фільтра</span></b> по сухому пилу — бетонний/гіпсовий пил миттєво заклинює підшипники турбіни.</li>
-        <li><b>НЕ мийте фільтр водою!</b> Очищувати лише сухою щіткою або вбудованим струшуванням <b>Tact</b>.</li>
-        <li><b>Заборонено всмоктувати:</b> мокрий гіпс/шпаклівку/клей (цементує фільтр), іскри від болгарки, гарячий попіл, розчинники/бензин, гостре скло та цвяхи (рвуть шланг).</li>
-        <li><b>Розетка на корпусі (Te) — макс. 2 200 Вт!</b> Не вмикайте зварювання чи обігрівачі й не живіть пилосос від неінверторних генераторів.</li>
+        <li><b><span class="red">Перед збиранням води — ОБОВ’ЯЗКОВО ЗНІМІТЬ HEPA-фільтр!</span></b> Волога миттєво розмочує його й рве.</li>
+        <li><b><span class="red">По сухому пилу БЕЗ фільтра вмикати ЗАБОРОНЕНО</span></b> — будівельний пил одразу вбиває турбіну.</li>
+        <li><b>НЕ всмоктуйте:</b> свіжий гіпс/клей/цемент (схоплюється в шлангу намертво), пінисті миючі засоби (піна не піднімає поплавок і заливає мотор!), іскри, гарячий попіл, розчинники, скло/цвяхи.</li>
+        <li><b>НЕ мийте HEPA-фільтр водою</b> — чиститься тільки струшуванням Tact або сухою щіткою.</li>
+        <li><b>Розетка на корпусі (Te) — макс. 2 200 Вт!</b> Не вмикайте зварювання й не живіть від неінверторних генераторів.</li>
       </ul>
     </div>
 
     <div>
-      <div class="sec-h">⚙️ Режими роботи та автоочистка Tact</div>
+      <div class="sec-h">⚙️ Сухе, вологе прибирання та автозапуск Te</div>
       <div class="modes-grid">
         <div class="mode-card">
-          <div>
-            <div class="m-title">1. Звичайне прибирання</div>
-            <div class="m-desc">Поверніть перемикач на <b>Tact</b> — кожні 15 с чути клацання (автострушування фільтра). Це <b>норма</b>!</div>
-          </div>
-          <div class="m-tag">Сухий пил без мішка</div>
+          <div><div class="m-title">1. Сухий пил (з фільтром)</div><div class="m-desc">Увімкніть <b>Tact</b> — кожні 15 с чути клацання (автострушування). Працює без мішка по сухому пилу!</div></div>
+          <div class="m-tag">HEPA встановлено</div>
+        </div>
+        <div class="mode-card wet">
+          <div><div class="m-title">2. Вода / бруд (з розумом!)</div><div class="m-desc"><b>Зніміть HEPA-фільтр</b>, вимкніть Tact. Коли поплавок перекрив тягу — злийте бак! Потім промийте й висушіть.</div></div>
+          <div class="m-tag">БЕЗ HEPA-фільтра!</div>
         </div>
         <div class="mode-card">
-          <div>
-            <div class="m-title">2. Автозапуск з інструментом</div>
-            <div class="m-desc">Увімкніть штроборіз/шліфмашину в розетку <b>Te</b> і переведіть регулятор у режим <b>«Авто + Tact»</b>.</div>
-          </div>
+          <div><div class="m-title">3. Розетка Te (автозапуск)</div><div class="m-desc">Штроборіз/шліфмашину (до 2 200 Вт) — у розетку Te, режим <b>«Авто + Tact»</b>. Після вимкнення ще 15 с добирає пил.</div></div>
           <div class="m-tag">До 2 200 Вт</div>
-        </div>
-        <div class="mode-card">
-          <div>
-            <div class="m-title">3. Гучно клацає / впала тяга?</div>
-            <div class="m-desc">Закрийте шланг долонею на 15 с при увімкненому Tact або витрусіть повний бак (не допускайте переповнення!).</div>
-          </div>
-          <div class="m-tag warn">Слідкуйте за баком</div>
         </div>
       </div>
       <div class="lock-strip">
-        ⏱️ У режимі «Авто» після вимкнення інструмента пилосос ще ~15 сек добирає пил зі шланга — не висмикуйте вилку до зупинки!
+        💧 Після збирання води обов’язково висушіть бак перед тим, як ставити HEPA-фільтр назад і повертати пилосос!
       </div>
     </div>
 
@@ -111,20 +104,20 @@
       <div class="sec-h">💡 Короткі нюанси в роботі</div>
       <div class="tips-grid">
         <div class="tip-card">
-          <div class="t-title">🌪️ Без мішка — тільки сухий пил</div>
-          Tact створений для роботи без мішка по сухому гіпсу, бетону й дереву. Але якщо працюєте з дуже липким пилом — краще поставте флісовий мішок.
+          <div class="t-title">🌪️ Впала тяга на сухому пилу?</div>
+          Закрийте долонею шланг на 15 с при увімкненому Tact (проб’є фільтр) або витрусіть переповнений бак.
         </div>
         <div class="tip-card">
-          <div class="t-title">🔌 Регулятор сили всмоктування</div>
-          При шліфуванні стін («жирафою») зменшіть тягу поворотним регулятором, щоб абразив не присмоктувало до шпаклівки.
+          <div class="t-title">🎛️ Регулятор тяги для «жирафи»</div>
+          При шліфуванні стін зменшіть тягу поворотним регулятором, щоб шліфмашину не присмоктувало до шпаклівки.
         </div>
         <div class="tip-card">
           <div class="t-title">🧵 Антистатичний шланг 4 м</div>
-          Не наступайте на шланг і не тягайте за нього пилосос через пороги — байонетна муфта й гофра коштують дуже дорого.
+          Не наступайте на шланг і не тягайте за нього пилосос — оригінальний шланг дорогий.
         </div>
         <div class="tip-card">
           <div class="t-title">🧹 Підготовка до здачі</div>
-          Витрусіть бак, протріть корпус і насадки сухою/вологою ганчіркою (голову з мотором водою не поливати!), перевірте обидві трубки й адаптер.
+          Витрусіть/промийте й висушіть бак, протріть корпус і насадки (голову з мотором водою не лити!), перевірте обидві трубки й адаптер.
         </div>
       </div>
     </div>
@@ -136,12 +129,12 @@
       </div>
       <div class="fine-row">
         <div class="fine-col">
-          <div class="fine-sum">{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}400{{/if}} грн / 950 грн</div>
-          <div class="fine-txt"><b>{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}400{{/if}} грн</b> — повернення з повним/брудним баком. <b>950 грн</b> — зіпсований водою, гіпсом чи іскрами фільтр. Турбіна — за рахунком СЦ.</div>
+          <div class="fine-sum">{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}1 000{{/if}} грн / 650 грн</div>
+          <div class="fine-txt"><b>{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}1 000{{/if}} грн</b> — повернення з повним/брудним/мокрим баком. <b>650 грн</b> — знищений водою чи гіпсом HEPA-фільтр. Турбіна — за рахунком СЦ.</div>
         </div>
         <div class="fine-col">
           <div class="fine-sum">Втрата / пошкодження</div>
-          <div class="fine-txt">Шланг 4 м <b>5 900</b> • підлогова насадка <b>2 000</b> • трубки <b>950/шт</b> (2 шт — <b>1 700</b>) • адаптер/коліно <b>1 250</b> • щілинна насадка <b>650 грн</b>.</div>
+          <div class="fine-txt">Шланг 4 м <b>3 900</b> • підлогова насадка <b>1 500</b> • трубки <b>700/шт</b> (2 шт — <b>1 300</b>) • адаптер/коліно <b>950</b> • щілинна насадка <b>500 грн</b>.</div>
         </div>
       </div>
     </div>

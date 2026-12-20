@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пам’ятка — {{#if item.title}}{{item.title}}{{else}}Шуруповерт Bosch GSR 12V-30{{/if}}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  :root { --navy: #14367a; --blue-bg: #eef4ff; --blue-b: #b8ceff; --yellow: #f7be16; --red: #c62828; --red-bg: #fff2f2; --text: #181c24; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #d5dbe5; color: var(--text); font-size: 10.6pt; line-height: 1.35; }
+  body > :not(.no-print):not(.page) { display: none !important; }
+  .no-print { max-width: 210mm; margin: 12px auto; background: #fff; border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); font-size: 13px; }
+  .no-print button { background: var(--navy); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .page { width: 210mm; height: 296mm; margin: 0 auto 14px auto; background: #fff; padding: 10mm 11mm; box-shadow: 0 4px 18px rgba(0,0,0,0.18); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .header { background: var(--navy); color: #fff; border-radius: 8px; padding: 4.2mm 5.2mm; display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
+  .header .sub { font-size: 9.4pt; color: #bcd3ff; font-weight: 700; text-transform: uppercase; }
+  .header h1 { font-size: 20.5pt; font-weight: 900; line-height: 1.08; margin-top: 1px; }
+  .header .phone-box { text-align: right; background: rgba(255,255,255,0.13); padding: 2.2mm 4mm; border-radius: 6px; }
+  .header .phone { font-size: 15pt; font-weight: 900; color: var(--yellow); white-space: nowrap; }
+  .header .phone-sub { font-size: 8.4pt; color: #e4eeff; }
+  .sec-h { font-size: 11.8pt; font-weight: 900; text-transform: uppercase; color: var(--navy); margin-bottom: 2.4mm; }
+  .red { color: var(--red); font-weight: 800; }
+  .forbid { background: var(--red-bg); border: 2pt solid var(--red); border-radius: 8px; padding: 3.8mm 4.8mm; }
+  .forbid .sec-h { color: var(--red); margin-bottom: 2mm; }
+  .forbid ul { list-style: none; font-size: 10.4pt; line-height: 1.4; }
+  .forbid li { padding-left: 5.2mm; position: relative; margin-bottom: 1.7mm; }
+  .forbid li:last-child { margin-bottom: 0; }
+  .forbid li::before { content: "✖"; position: absolute; left: 0; color: var(--red); font-weight: 900; }
+  .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.8mm; margin-bottom: 2.8mm; }
+  .mode-card { background: var(--blue-bg); border: 1.3pt solid var(--blue-b); border-radius: 7px; padding: 3mm 3.4mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .mode-card .m-title { font-size: 10.2pt; font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 1.4mm; }
+  .mode-card .m-desc { font-size: 9.2pt; line-height: 1.32; margin-bottom: 2mm; }
+  .mode-card .m-tag { font-size: 8.3pt; font-weight: 800; padding: 1mm 1.8mm; border-radius: 4px; text-align: center; background: var(--navy); color: #fff; }
+  .mode-card .m-tag.warn { background: var(--red); }
+  .lock-strip { background: #fff6d6; border: 1.4pt solid #e3b318; border-radius: 6px; padding: 2.5mm 3.8mm; font-size: 9.8pt; font-weight: 700; }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; }
+  .tip-card { background: #f8fafc; border: 1.2pt solid #cbd5e1; border-radius: 7px; padding: 3mm 3.6mm; font-size: 9.5pt; line-height: 1.34; }
+  .tip-card .t-title { display: block; font-weight: 800; color: var(--navy); font-size: 10.1pt; margin-bottom: 0.8mm; }
+  .fine { background: var(--yellow); border: 2pt solid #111; border-radius: 8px; padding: 3.8mm 4.6mm; color: #111; }
+  .fine-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5mm; gap: 3mm; }
+  .fine-head h2 { font-size: 13.5pt; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+  .fine-head span { background: #111; color: var(--yellow); font-weight: 800; font-size: 8.6pt; padding: 1.1mm 2.8mm; border-radius: 4px; white-space: nowrap; }
+  .fine-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .fine-col { background: rgba(255,255,255,0.88); border-radius: 6px; padding: 2.6mm 3.2mm; }
+  .fine-sum { font-size: 14.5pt; font-weight: 900; line-height: 1.1; }
+  .fine-txt { font-size: 9pt; line-height: 1.3; margin-top: 1mm; }
+  @page { size: A4 portrait; margin: 0; }
+  @media print { body { background: #fff; } .no-print { display: none !important; } .page { margin: 0; box-shadow: none; width: 210mm; height: 296mm; } }
+</style>
+</head>
+<body>
+  <div class="no-print">
+    <div><b>Друк (1 сторінка А4):</b> Поля <b>Немає</b> • Масштаб <b>100%</b> • Галочка <b>«Фонова графіка»</b>.</div>
+    <button onclick="window.print()">🖨️ Друкувати / PDF</button>
+  </div>
+
+  <section class="page">
+    <header class="header">
+      <div>
+        <div class="sub">{{#if item.title}}{{item.title}}{{else}}Шуруповерт Bosch GSR 12V-30 (12 В • 30 Н·м • 10 мм){{/if}}</div>
+        <h1>ПАМ’ЯТКА ОРЕНДАРЯ</h1>
+      </div>
+      <div class="phone-box">
+        <div class="phone">+380 93 134 10 10</div>
+        <div class="phone-sub">Viber • Telegram • WhatsApp</div>
+      </div>
+    </header>
+
+    <div class="forbid">
+      <div class="sec-h">⛔ 5 правил, щоб не спалити компактний 12 В шуруповерт</div>
+      <ul>
+        <li><b><span class="red">Швидкість (1 / 2) і реверс — ТІЛЬКИ після повної зупинки!</span></b> На ходу зрізає шестерні редуктора.</li>
+        <li><b><span class="red">Це легкий 12 В шуруповерт (30 Н·м)</span></b> — не для міксерів, великих коронок і товстих глухарів!</li>
+        <li><b>Інструмент БЕЗУДАРНИЙ:</b> не свердліть ним бетон і тверду цеглу (для цього потрібен ударний дриль або перфоратор).</li>
+        <li><b>Довгі саморізи й свердла 6–10 мм — тільки на 1-й швидкості!</b> На 2-й мотор швидко йде в перегрів.</li>
+        <li><b>Не працюйте під дощем</b> і не ставте заморожений АКБ (&lt; +5 °C) у зарядний пристрій.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="sec-h">⚙️ Швидкості та муфта моменту</div>
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div><div class="m-title">1-ша швидкість (0–420)</div><div class="m-desc">Меблі, шурупи від 40 мм, свердління металу й дерева Ø 6–10 мм.</div></div>
+          <div class="m-tag">Силова</div>
+        </div>
+        <div class="mode-card">
+          <div><div class="m-title">2-га швидкість (0–1600)</div><div class="m-desc">Гіпсокартон, дрібні саморізи, тонкі свердла до 5 мм.</div></div>
+          <div class="m-tag">Швидкий монтаж</div>
+        </div>
+        <div class="mode-card">
+          <div><div class="m-title">Муфта (1–20 + Свердло)</div><div class="m-desc">Для меблів і гіпсокартону виставте тріскачку (3–12), щоб не провалити капелюшок.</div></div>
+          <div class="m-tag">Точний затяг</div>
+        </div>
+      </div>
+      <div class="lock-strip">
+        🔋 У комплекті 2 акумулятори 12V і зарядне в кейсі — поки одним працюєте, другий встигає повністю зарядитися!
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-h">💡 Короткі нюанси в роботі</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="t-title">🔩 Патрон до 10 мм</div>
+          Затискайте біту/свердло вручну (шпиндель блокується автоматично), не «докручуйте» патрон мотором.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">⚡ Захист від перевантаження</div>
+          При надмірному навантаженні електроніка Bosch ECP зупиняє мотор — зменшіть навантаження або перейдіть на 1-шу швидкість.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">🔋 Зняття АКБ 12V</div>
+          Натисніть обидві бічні защіпки батареї одночасно й плавно витягніть вниз — не ламайте фіксатори.
+        </div>
+        <div class="tip-card">
+          <div class="t-title">📦 Пакування в кейс</div>
+          Вийміть свою біту, протріть корпус від пилу й перевірте, що в кейсі лежать обидва АКБ та зарядний пристрій.
+        </div>
+      </div>
+    </div>
+
+    <div class="fine">
+      <div class="fine-head">
+        <h2>Відшкодування при поверненні</h2>
+        <span>ПЕРЕВІРЯЄМО 2 ШВИДКОСТІ, ПАТРОН, 2 АКБ І ЗП!</span>
+      </div>
+      <div class="fine-row">
+        <div class="fine-col">
+          <div class="fine-sum">{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}200{{/if}} грн / СЦ</div>
+          <div class="fine-txt"><b>{{#if item.cleaningFee}}{{item.cleaningFee|num}}{{else}}200{{/if}} грн</b> — брудний інструмент/кейс. Зламаний редуктор/патрон — за рахунком СЦ.</div>
+        </div>
+        <div class="fine-col">
+          <div class="fine-sum">Втрата комплектуючих</div>
+          <div class="fine-txt">АКБ Bosch 12V — <b>1 700 грн/шт</b> • зарядний пристрій 12V — <b>1 500 грн</b> • кейс — <b>1 000 грн</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
