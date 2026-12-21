@@ -282,6 +282,56 @@
       "fields": [
         { "key": "kit", "label": "Комплектація", "type": "textarea" }
       ]
+    },
+    "sawzall_m18": {
+      "title": "Пилки шабельні",
+      "file": "template_sawzall_m18.html",
+      "tutorial": "Tutorial-sawzall-m18.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ],
+      "extras": {
+        "title": "🔋 Додаткове живлення M18 для PDF (необов'язково)",
+        "hint": "Обрані позиції НЕ входять у базову суму договору — лише відмічаються в Акті.",
+        "groups": [
+          {
+            "title": "Додаткове живлення Milwaukee M18 (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Живлення M18 (подобово)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "m18_bat",  "name": "Додатковий АКБ Milwaukee M18 REDLITHIUM XC5.0 (5.0 А·год)",         "rent": 80,  "replace": 4300 },
+              { "id": "m18_bat8", "name": "Високотоковий АКБ Milwaukee M18 REDLITHIUM FORGE XC8.0 (8.0 А·год)", "rent": 140, "replace": 8500 },
+              { "id": "m18_chg",  "name": "Зарядний пристрій Milwaukee M18/M12",                                "rent": 50,  "replace": 3400 }
+            ]
+          }
+        ]
+      }
+    },
+    "multitool_m18": {
+      "title": "Реноватори (мультитули)",
+      "file": "template_multitool_m18.html",
+      "tutorial": "Tutorial-multitool-m18.html",
+      "fields": [
+        { "key": "kit", "label": "Комплектація", "type": "textarea" }
+      ],
+      "extras": {
+        "title": "🔋 Додаткове живлення M18 для PDF (необов'язково)",
+        "hint": "Обрані позиції НЕ входять у базову суму договору — лише відмічаються в Акті.",
+        "groups": [
+          {
+            "title": "Додаткове живлення Milwaukee M18 (оплата ПОДОБОВО за кожну добу оренди):",
+            "sidebarTitle": "Живлення M18 (подобово)",
+            "columns": 1,
+            "perDay": true,
+            "items": [
+              { "id": "m18_bat",  "name": "Додатковий АКБ Milwaukee M18 REDLITHIUM XC5.0 (5.0 А·год)",         "rent": 80,  "replace": 4300 },
+              { "id": "m18_bat8", "name": "Високотоковий АКБ Milwaukee M18 REDLITHIUM FORGE XC8.0 (8.0 А·год)", "rent": 140, "replace": 8500 },
+              { "id": "m18_chg",  "name": "Зарядний пристрій Milwaukee M18/M12",                                "rent": 50,  "replace": 3400 }
+            ]
+          }
+        ]
+      }
     }
   }
 }
